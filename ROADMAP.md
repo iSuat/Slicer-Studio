@@ -68,7 +68,7 @@ Done; see `CHANGELOG.md`.
   - What size does a palette open at, can the user resize or dock it, and can it fill a second monitor? (Decides how far the compact layout must go.)
   - Autodesk App Store rules: package format (`.bundle`), external links, naming ("for Autodesk Fusion").
 - [ ] **Add-in, first version**: user selects a body → Fusion tessellates it (`meshManager.createMeshCalculator()`, quality chosen from model size) → mesh sent to the app in a palette → user slices and lays out → DXF sent back → imported into Fusion, one sketch per layer.
-- [ ] **Fusion build target** of the build script: no donation button, no online language download; all language packs bundled.
+- [ ] **Fusion build target** of the build script: no donation button, English only (no language switch, no language packs).
 - [ ] **Help menu** in the Fusion toolbar dropdown: opens the GitHub page (documentation, issues, support).
 - [ ] **Later**: draw sketches directly through the API instead of importing DXF; optionally create one component per part (extruded), so parts can go straight into Fusion CAM.
 
@@ -128,7 +128,7 @@ Each decision: what we chose, why, and what we gave up. Change a decision only o
 - **Why:** Lamina is AGPL-3.0; mixing its code in would change this project's license obligations.
 
 ### D8 — A third build: Fusion add-in
-- **Chose:** the same source, packaged as an Autodesk Fusion add-in. The app runs in a Fusion palette (embedded browser) as a local file; Python handles body selection, tessellation and importing the result. Free; no donation button inside the add-in; support is reached through a Help item that opens GitHub. All language packs ship with the add-in.
+- **Chose:** the same source, packaged as an Autodesk Fusion add-in. The app runs in a Fusion palette (embedded browser) as a local file; Python handles body selection, tessellation and importing the result. Free; no donation button inside the add-in; support is reached through a Help item that opens GitHub. English only at first (no language switch): longer translated text crowds the small palette, and one language is one to test. If users ask, add languages later by following Fusion's own UI language.
 - **Why:** Autodesk discontinued Slicer for Fusion 360, so its users are exactly our audience; the add-in store reaches them where they already work. It does not break "nothing to install": web and portable builds stay as they are.
 - **Gave up:** one more build target to keep working; the add-in depends on Fusion's API and palette browser, which we do not control.
 
