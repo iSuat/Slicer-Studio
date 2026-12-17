@@ -6236,7 +6236,7 @@ function analyzeModelIssues() {
     issues.forEach(iss => {
       const div = document.createElement('div');
       div.className = 'issue-item' + (iss.type === 'warn' ? ' warn' : '');
-      div.innerHTML = `<div class="issue-title"><span>${iss.title}</span><span>🔍</span></div><div class="issue-desc">${iss.desc}</div>`;
+      div.innerHTML = `<div class="issue-title"><span>${escapeHtml(iss.title)}</span><span>🔍</span></div><div class="issue-desc">${escapeHtml(iss.desc)}</div>`;
       div.addEventListener('click', () => {
         if (iss.mateId) {
           selectedSliceIds.clear();
@@ -6428,8 +6428,18 @@ function buildSingleLineSVGPath(text, cx, cy, charH, sheetH, rotAngle = 0) {
   return d.trim();
 }
 
+// Escapes user-supplied text (file names etc.) before it is placed into innerHTML templates
+function escapeHtml(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
 function getSanitizedExportBaseName() {
-  const rawName = (document.getElementById('statFileName')?.innerText || 'Model').replace(/\.[^.]+$/, '');
+  // #statFileName does not exist in the DOM, so fall back to the selected model option (the imported file name)
+  const presetSel = document.getElementById('presetSelect');
+  const selName = (presetSel && presetSel.selectedOptions && presetSel.selectedOptions[0]) ? presetSel.selectedOptions[0].textContent : '';
+  const rawName = (document.getElementById('statFileName')?.innerText || selName || 'Model').replace(/\.[^.]+$/, '');
   const trMap = {
     'ş':'s', 'Ş':'S', 'ç':'c', 'Ç':'C', 'ğ':'g', 'Ğ':'G',
     'ü':'u', 'Ü':'U', 'ö':'o', 'Ö':'O', 'ı':'i', 'İ':'I'
@@ -8234,7 +8244,7 @@ function updateStatusBar() {
     const dx = document.getElementById('dimX').value;
     const dy = document.getElementById('dimY').value;
     const dz = document.getElementById('dimZ').value;
-    sbModel.innerHTML = `<strong>${modelName}</strong> (${dx} × ${dy} × ${dz} ${currentUnit})`;
+    sbModel.innerHTML = `<strong>${escapeHtml(modelName)}</strong> (${dx} × ${dy} × ${dz} ${currentUnit})`;
   }
 
   const modeVal = document.getElementById('modeSelect').value;
