@@ -28,6 +28,7 @@ What shipped, by release. Plans are in [ROADMAP.md](ROADMAP.md).
 
 ### Documentation
 - New structure: README (end users), VISION, ROADMAP, ARCHITECTURE, CHANGELOG, CLAUDE.md. `instructions.md` / `instructions.tr.md` were replaced.
+- README: "How it works" map of the whole workflow.
 
 ## 1.5 beta
 

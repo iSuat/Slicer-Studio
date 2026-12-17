@@ -30,6 +30,29 @@ Full list of changes: [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
+## How it works
+
+```mermaid
+flowchart LR
+  A["📂 Import<br/>STL · OBJ · 3MF"] --> B["🧭 Prepare<br/>move · rotate · scale<br/>lay on face · Z-cut"]
+  B --> C["📐 Sheet and material<br/>size · thickness · tool"]
+  C --> D{"Technique"}
+  D -->|Stacked| E["Layers<br/>+ hollow · dowels · washers"]
+  D -->|Interlocked| F["X / Y ribs<br/>+ slots · slot labels"]
+  D -->|Radial| G["Fins and rings<br/>+ slots · center hole"]
+  E --> H["🗂️ Cut layout<br/>parts placed on sheets"]
+  F --> H
+  G --> H
+  H --> I["✅ Check<br/>Model Issues · Assembly Steps"]
+  I --> J["💾 Export"]
+  J --> K["✂️ Laser / CNC<br/>DXF · SVG · EPS · ZIP"]
+  J --> L["🖨️ 3D printer<br/>3MF · STL"]
+```
+
+Changed the model in your CAD program? With **Live Watch** it reloads automatically and your settings stay as they are.
+
+---
+
 ## Construction techniques
 
 ### Stacked Slices

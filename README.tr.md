@@ -30,6 +30,29 @@ Tüm değişiklikler: [CHANGELOG.md](CHANGELOG.md) (İngilizce).
 
 ---
 
+## Nasıl çalışır
+
+```mermaid
+flowchart LR
+  A["📂 İçe aktar<br/>STL · OBJ · 3MF"] --> B["🧭 Hazırla<br/>taşı · döndür · ölçekle<br/>yüzeye yatır · Z-kesim"]
+  B --> C["📐 Plaka ve malzeme<br/>ölçü · kalınlık · takım"]
+  C --> D{"Teknik"}
+  D -->|Stacked| E["Katmanlar<br/>+ oyma · pimler · pullar"]
+  D -->|Interlocked| F["X / Y kaburgalar<br/>+ yuvalar · yuva etiketleri"]
+  D -->|Radial| G["Kanatlar ve halkalar<br/>+ yuvalar · merkez deliği"]
+  E --> H["🗂️ Kesim yerleşimi<br/>parçalar plakalara dizilir"]
+  F --> H
+  G --> H
+  H --> I["✅ Kontrol<br/>Model Issues · Assembly Steps"]
+  I --> J["💾 Dışa aktar"]
+  J --> K["✂️ Lazer / CNC<br/>DXF · SVG · EPS · ZIP"]
+  J --> L["🖨️ 3D yazıcı<br/>3MF · STL"]
+```
+
+Modeli CAD programınızda mı değiştirdiniz? **Live Watch** ile otomatik yeniden yüklenir, ayarlarınız olduğu gibi kalır.
+
+---
+
 ## Yapım teknikleri
 
 ### Stacked Slices (Katmanlı Dilimler)
