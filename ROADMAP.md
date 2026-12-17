@@ -21,6 +21,7 @@ Sections:
 | B9 | **Many texts are hard-coded English** (status bar, Model Issues, error messages) and bypass the language system. | Turkish UI is only partially translated. | Low (solved by D2) |
 | B10 | **`user-select: none` on every element**; values, help text and issue descriptions cannot be copied. Help is a `<span>`, not a focusable button. | Accessibility. | Low |
 | B11 | **Saved sheet presets cannot be deleted** from the list. | The list only grows. | Low |
+| B12 | **Some Radial rings (`Z-*`) could not be selected in the 3D view** (seen once on a cone model; selecting from the Cut Layout worked). Not reproduced. The four earlier fixes (even-odd fill in the layout, dowel planes only in Stacked, double-sided part material, 7 px click tolerance) are still in place. Likely cause now: with many fins, a fin in front of the ring takes the click. Idea: Alt+click selects the next part behind. | Editing rings in 3D. | Watch |
 
 ---
 
@@ -38,14 +39,14 @@ Done; see `CHANGELOG.md`.
 
 ### P3 — New progressive UI (see VISION §6)
 **Needs:** `runSlicer(params)` and grouped state, so the UI can be rebuilt without touching the engine.
-- [ ] Opening screen: a centered drop zone / "Open model" prompt; the rest of the studio appears after a model loads.
+- [ ] **Lay Flat look**: redesign how candidate faces are shown (closer to OrcaSlicer: a smooth "shrink-wrap" hull with a few large, clean faces instead of many scattered fragments). Lessons from earlier tries: a convex hull alone dropped small real flats (relative area filter, flat rings with holes) and showed fake flats on curved surfaces; clustering the mesh's own triangles gave strips on stepped surfaces. Plan: take candidates from the hull, but keep a hull face only if enough real mesh area lies on it, with an absolute (not only relative) minimum area.
 - [ ] Left sidebar reveals steps in order: model → material/sheet → technique → technique settings → assembly → export.
 - [ ] Nothing under "Construction Technique" until a technique is chosen.
 - [ ] Fine-tuning (margins, slot offset, tool, relief, notch factor…) behind an "Advanced" toggle in each step.
 - [ ] Fix **B10** as part of the rebuild (selectable text, focus styles, real buttons, ARIA labels).
 
 ### P4 — Fabrication accuracy
-- [ ] **Kerf compensation**: outer contours +k/2, holes and slots −k/2 (ClipperOffset is already in the project).
+- [ ] **Slot label size (blue text)**: today slot labels are 60 % of the label size, kept between 1.6 and 2.5 mm, so changing them means editing each one in other programs. Add a small, limited size box for them tied to the material thickness: 1 = 110 % of the thickness, 2 = 120 %, and so on. The text must **never touch a cut line** (many laser / CAM programs cannot keep layers apart), so the size is also capped by the room next to the slot.
 - [ ] **Tolerance test coupon**: a small strip with several slot widths to cut and test fit before the real job.
 - [ ] **Nesting**: fix **B6**, **B7**, **B8**.
 - [ ] **Identical parts**: detect duplicates and place one copy with a quantity (×N).
@@ -140,3 +141,4 @@ Each decision: what we chose, why, and what we gave up. Change a decision only o
 - Which browsers must the portable file fully support, and which may lose Live Watch?
 - Which joint types should oversize part splitting offer first?
 - New name (D9): a single word, free as a GitHub repository / domain and not a registered trademark in this field.
+- Ask "laser or CNC?" at the start, and preset corner relief, tool diameter and kerf advice from the answer? (P3)

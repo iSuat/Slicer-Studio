@@ -23,7 +23,7 @@ Tüm değişiklikler: [CHANGELOG.md](CHANGELOG.md) (İngilizce).
 ## Başlarken
 1. Bu depoyu indirin (yeşil **Code** düğmesi → **Download ZIP**) ve zip'i açın.
 2. `index.html` dosyasını **Google Chrome** veya **Microsoft Edge** ile açın (Firefox ve Safari'de de çalışır, Live Watch hariç).
-3. **Import** düğmesine tıklayıp modelinizi seçin (`.STL`, `.OBJ` veya `.3MF`).
+3. Açılış ekranında **Open model…** düğmesine tıklayın ya da modelinizi (`.STL`, `.OBJ` veya `.3MF`) pencerenin herhangi bir yerine sürükleyip bırakın. Önce hazır bir sonuç görmek için bir örneğe de tıklayabilirsiniz.
 4. Plaka ölçünüzü ve malzeme kalınlığını girin, bir yapım tekniği seçin ve dışa aktarın.
 
 > İndirdikten sonra internet bağlantısı olmadan çalışır.
@@ -77,7 +77,7 @@ Bir merkez eksen etrafında dikey kanatlar (`R-1…R-n`) ve yatay halkalar (`Z-1
 
 ### Tüm tekniklerde
 - **CNC köşe boşaltma:** takım çapınıza göre T-Bone veya Dog-Bone köşeler, yuva ağızlarında giriş pahı (Notch Factor).
-- Daha sıkı veya gevşek geçme için **yuva toleransı (Slot Offset)**.
+- Daha sıkı veya gevşek geçme için **yuva toleransı (Slot Offset)**: her yuva ve pim deliği genişliğine eklenir, bu yüzden negatif değer lazer kerf payını da karşılar. Dış hatların kerf payını lazer veya CAM programınızda ayarlayın (örneğin LightBurn kerf offset); iki yerde birden ayarlamak payı iki kez uygular.
 
 ---
 

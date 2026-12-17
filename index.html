@@ -466,6 +466,10 @@
       display: flex; align-items: center; justify-content: center;
     }
     .lightbox-viewport.panning { cursor: grabbing; }
+    .lightbox-viewport.measuring { cursor: crosshair; }
+    .lightbox-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    #measureOverlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; overflow: visible; }
+    #measureReadout { font-size: 12px; font-weight: 700; color: #0891b2; white-space: nowrap; }
     #lightboxStage {
       transform-origin: 0 0; width: 86%; height: 86%;
       display: flex; align-items: center; justify-content: center;
@@ -592,6 +596,77 @@
       font-size: 10.5px; padding: 1px 2px; border-bottom: 1px dashed var(--border-color);
     }
     .dowel-sum-item:last-child { border-bottom: none; }
+    /* Opening screen (splash), drag-and-drop overlay and confirm dialog */
+    #splashScreen {
+      position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center;
+      background: rgba(10, 12, 16, 0.78); backdrop-filter: blur(8px);
+    }
+    #splashScreen.open { display: flex; }
+    .splash-card {
+      position: relative; width: min(780px, calc(100% - 48px)); max-height: calc(100vh - 48px); overflow: auto;
+      background: var(--bg-panel); border: 1px solid var(--border-input); border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6); padding: 32px 36px 24px; color: var(--text-main); box-sizing: border-box;
+    }
+    .splash-close {
+      position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border: none; border-radius: 8px;
+      background: transparent; color: var(--text-muted); font-size: 18px; line-height: 1; cursor: pointer;
+    }
+    .splash-close:hover, .splash-close:focus-visible { background: var(--bg-panel-hover); color: var(--text-main); outline: none; }
+    .splash-brand { display: flex; align-items: center; gap: 14px; }
+    .splash-brand img { width: 52px; height: 52px; border-radius: 11px; }
+    .splash-name { font-size: 24px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .splash-tagline { color: var(--text-muted); font-size: 13px; margin-top: 3px; }
+    .splash-open {
+      margin-top: 24px; border: 2px dashed var(--border-input); border-radius: 12px; padding: 22px;
+      display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+    }
+    .splash-open .btn { font-size: 13px; padding: 9px 20px; border-radius: 6px; }
+    .splash-hint { color: var(--text-muted); font-size: 12px; }
+    .splash-section-title {
+      margin: 24px 0 10px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--text-dim); font-weight: 700;
+    }
+    .splash-samples { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .splash-sample {
+      display: flex; flex-direction: column; padding: 0; overflow: hidden; cursor: pointer; text-align: left;
+      background: var(--bg-panel-sub); border: 1px solid var(--border-color); border-radius: 10px;
+      color: inherit; font: inherit; transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .splash-sample:hover, .splash-sample:focus-visible {
+      border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.35); outline: none;
+    }
+    .splash-sample.is-loading { opacity: 0.6; pointer-events: none; }
+    .splash-sample img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #16161a; }
+    .splash-sample-info { padding: 10px 12px 12px; }
+    .splash-sample-name { font-weight: 700; font-size: 13px; }
+    .splash-sample-tech { font-size: 11.5px; color: var(--accent); font-weight: 600; margin-top: 2px; }
+    .splash-tips { margin-top: 20px; display: flex; gap: 8px 22px; flex-wrap: wrap; justify-content: center; color: var(--text-dim); font-size: 11.5px; }
+    .brand-logo { cursor: pointer; }
+
+    #dropOverlay {
+      position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center;
+      background: rgba(40, 40, 46, 0.72); pointer-events: none;
+    }
+    #dropOverlay.open { display: flex; }
+    .drop-box {
+      border: 3px dashed rgba(255,255,255,0.6); border-radius: 18px; padding: 44px 72px; text-align: center;
+      color: #fff; font-size: 20px; font-weight: 700; background: rgba(0,0,0,0.35);
+    }
+    .drop-box small { display: block; margin-top: 8px; font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,0.75); }
+
+    #confirmModal {
+      position: fixed; inset: 0; z-index: 90; display: none; align-items: center; justify-content: center;
+      background: rgba(10, 12, 16, 0.6); backdrop-filter: blur(4px);
+    }
+    #confirmModal.open { display: flex; }
+    .confirm-box {
+      width: min(420px, calc(100% - 40px)); background: var(--bg-panel); border: 1px solid var(--border-input);
+      border-radius: 10px; box-shadow: 0 18px 50px rgba(0,0,0,0.6); padding: 20px 22px; color: var(--text-main);
+    }
+    .confirm-title { font-size: 15px; font-weight: 700; }
+    .confirm-text { margin-top: 8px; font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
+    .confirm-actions { margin-top: 18px; display: flex; justify-content: flex-end; gap: 8px; }
+    .confirm-actions .btn { font-size: 12.5px; padding: 7px 16px; border-radius: 5px; }
   </style>
 
   <!-- Three.js r128 + Controls + STL/OBJ Loaders + 3D ConvexHull (Shrink-Wrap) + ClipperLib 2D Boolean/Offset Engine + JSZip -->
@@ -613,7 +688,7 @@
   <!-- ==================== TOP HEADER BAR ==================== -->
   <header id="topbar">
     <div class="topbar-left">
-      <div class="brand-logo" data-app-title="{app}">
+      <div class="brand-logo" id="brandLogo" data-app-title="{app}: start screen">
         <img src="app-icon.png" alt="" data-app-alt="{app}" class="logo-img" draggable="false">
         <div class="brand-title">
           <span data-app-name></span>
@@ -622,6 +697,9 @@
       </div>
       <span class="app-version-badge" data-app-version data-app-title="{app} version"></span>
       <div class="topbar-sep"></div>
+      <button type="button" class="top-icon-btn icon-only" id="btnNewProject" title="New project: clear the model and reset all settings">
+        <svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 12v6M9 15h6"/></svg>
+      </button>
       <div class="top-btn-group">
         <button type="button" class="top-icon-btn icon-only" id="btnUndo" title="Undo (Ctrl+Z)" disabled>
           <svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
@@ -813,7 +891,7 @@
                 </div>
               </div>
             </div>
-            <div class="row">
+            <div class="row" title="Slot fit / kerf: added to the width of every slot and dowel hole. Negative = tighter (compensates the laser kerf), positive = looser. Set kerf for outer outlines in your laser or CAM software.">
               <span>Slot Offset</span>
               <div class="num-wrap">
                 <input type="number" id="slotOffset" value="0.0" step="0.05" min="-2" max="2">
@@ -1305,8 +1383,10 @@
             <div class="lightbox-title">
               <span id="lightboxTitle">Sheet 1 of 1</span>
               <span id="lightboxZoomBadge" style="font-size:11px; color:var(--text-muted); font-weight:600;">100%</span>
+              <span id="measureReadout"></span>
             </div>
             <div class="lightbox-controls">
+              <button type="button" class="lightbox-btn" id="btnLightboxMeasure" title="Measure (M): click a line for its length, or two points for the distance between them. Click empty space to clear.">📏 Measure</button>
               <button type="button" class="lightbox-btn" id="btnLightboxResetZoom" title="Reset Zoom & Pan">1:1 Reset View</button>
               <button type="button" class="lightbox-btn" id="btnLightboxDownload" title="Download this sheet">⬇ Download</button>
               <button type="button" class="lightbox-close-btn" id="btnLightboxClose" title="Close Lightbox (ESC)">✕</button>
@@ -1315,8 +1395,9 @@
           <div class="lightbox-viewport" id="lightboxViewport">
             <button type="button" class="lightbox-nav-arrow prev" id="btnLightboxPrev" title="Previous Sheet (←)">◀</button>
             <div id="lightboxStage"></div>
+            <svg id="measureOverlay" aria-hidden="true"></svg>
             <button type="button" class="lightbox-nav-arrow next" id="btnLightboxNext" title="Next Sheet (→)">▶</button>
-            <div class="lightbox-hint">Mouse Wheel: Zoom to Cursor • Left Drag: Pan • ◀ / ▶: Switch Sheet • Click Outside or ESC: Close</div>
+            <div class="lightbox-hint">Mouse Wheel: Zoom to Cursor • Left Drag: Pan • M: Measure • ◀ / ▶: Switch Sheet • Click Outside or ESC: Close</div>
           </div>
         </div>
       </div>
@@ -1513,6 +1594,60 @@
       <span class="sb-item" id="sbUnits">mm</span>
     </div>
   </footer>
+
+  <!-- Opening screen: open a model, drop one, or start from a sample -->
+  <div id="splashScreen" class="open" role="dialog" aria-modal="true" aria-labelledby="splashTitle">
+    <div class="splash-card">
+      <button type="button" class="splash-close" id="btnSplashClose" aria-label="Close" title="Close (Esc)">✕</button>
+      <div class="splash-brand">
+        <img src="app-icon.png" alt="" data-app-alt="{app}">
+        <div>
+          <div class="splash-name" id="splashTitle"><span data-app-name></span><span class="app-version-badge" data-app-version></span></div>
+          <div class="splash-tagline">Turn a 3D model into flat parts for laser cutters and CNC routers.</div>
+        </div>
+      </div>
+      <div class="splash-open">
+        <button type="button" class="btn" id="btnSplashOpen">📂 Open model…</button>
+        <div class="splash-hint">or drop an STL, OBJ or 3MF file anywhere on this window</div>
+      </div>
+      <div class="splash-section-title">Start from a sample</div>
+      <div class="splash-samples">
+        <button type="button" class="splash-sample" data-sample="chair-stacked">
+          <img src="samples/thumbs/chair-stacked.jpg" alt="" draggable="false">
+          <span class="splash-sample-info"><span class="splash-sample-name">Organic Chair</span><span class="splash-sample-tech" style="display:block;">Stacked Slices</span></span>
+        </button>
+        <button type="button" class="splash-sample" data-sample="chair-interlocked">
+          <img src="samples/thumbs/chair-interlocked.jpg" alt="" draggable="false">
+          <span class="splash-sample-info"><span class="splash-sample-name">Organic Chair</span><span class="splash-sample-tech" style="display:block;">Interlocked Slices</span></span>
+        </button>
+        <button type="button" class="splash-sample" data-sample="lamp-radial">
+          <img src="samples/thumbs/lamp-radial.jpg" alt="" draggable="false">
+          <span class="splash-sample-info"><span class="splash-sample-name">Lamp</span><span class="splash-sample-tech" style="display:block;">Radial Slices</span></span>
+        </button>
+      </div>
+      <div class="splash-tips">
+        <span>💡 Drop a model on the window at any time to open it</span>
+        <span>💡 Click the logo to come back to this screen</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shown while a file is dragged over the window -->
+  <div id="dropOverlay" aria-hidden="true">
+    <div class="drop-box">Drop to open<small>STL, OBJ or 3MF</small></div>
+  </div>
+
+  <!-- In-app confirm dialog (see showConfirm) -->
+  <div id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="confirm-box">
+      <div class="confirm-title" id="confirmTitle"></div>
+      <div class="confirm-text" id="confirmText"></div>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-sec" id="btnConfirmCancel">Cancel</button>
+        <button type="button" class="btn" id="btnConfirmOk">OK</button>
+      </div>
+    </div>
+  </div>
 
 <script>
 // =========================================================
@@ -2621,9 +2756,11 @@ function fitCameraToModel() {
   const sz = new THREE.Vector3();
   b.getSize(sz);
   const centerZ = (b.min.z + b.max.z) / 2 + ghostMesh.position.z;
+  // Keep the current viewing angle: measure it from the old target, before the target moves
+  // (measured from the new target, a camera below a tall model's center ended up under the bed)
+  const dir = camera.position.clone().sub(orbit.target).normalize();
   orbit.target.set(0, 0, centerZ);
   const maxDim = Math.max(sz.x, sz.y, sz.z, 60);
-  const dir = camera.position.clone().sub(orbit.target).normalize();
   if (dir.lengthSq() < 0.01) dir.set(0.6, -0.7, 0.5).normalize();
   camera.position.copy(orbit.target).addScaledVector(dir, maxDim * 2.15);
   if (isOrtho) {
@@ -3332,10 +3469,10 @@ function buildLayFlatCandidatePlates() {
 document.getElementById('btnOrigSize').addEventListener('click', resetScaleTransform);
 
 // Eye Icon (#btnToggleGhost): Toggle Slicing Visibility and make model opaque when inspecting raw model!
-document.getElementById('btnToggleGhost').addEventListener('click', (e) => {
-  e.stopPropagation();
+// Raw model view: the solid model only, slices and dowel planes hidden
+function setRawModelInspect(on) {
+  isInspectingRawModel = !!on;
   if (!ghostMesh) return;
-  isInspectingRawModel = !isInspectingRawModel;
   ghostMesh.visible = true;
   applyGhostMeshAppearance();
   slicesGroup.visible = !isInspectingRawModel;
@@ -3343,6 +3480,13 @@ document.getElementById('btnToggleGhost').addEventListener('click', (e) => {
   dowelPlaneGroup.visible = showDowelPlanes;
   dowelMarkersGroup.visible = showDowelPlanes;
   document.getElementById('btnToggleGhost').classList.toggle('active', !isInspectingRawModel);
+}
+
+document.getElementById('btnToggleGhost').addEventListener('click', (e) => {
+  e.stopPropagation();
+  if (!ghostMesh) return;
+  rawViewBeforeLayFlat = null; // the user chose a view; leaving Lay Flat keeps it
+  setRawModelInspect(!isInspectingRawModel);
 });
 
 document.getElementById('btnResetModel').addEventListener('click', (e) => {
@@ -3431,6 +3575,12 @@ async function applyLoadedModelFile(file, isLiveReload = false) {
   if (!loadedGeom) return;
   const posAttr = loadedGeom.attributes && loadedGeom.attributes.position;
   if (!posAttr || posAttr.count < 3) throw new Error('The file contains no triangles (it may be empty or still being written).');
+  setLoadedModelName(file.name);
+  setupNewModel(loadedGeom, isLiveReload);
+}
+
+// Shows the model's name in the model selector (also the base name of exported files)
+function setLoadedModelName(name) {
   const sel = document.getElementById('presetSelect');
   let customOpt = sel.querySelector('option[value="custom"]');
   if (!customOpt) {
@@ -3438,20 +3588,253 @@ async function applyLoadedModelFile(file, isLiveReload = false) {
     customOpt.value = 'custom';
     sel.insertBefore(customOpt, sel.firstChild);
   }
-  customOpt.textContent = file.name;
+  customOpt.textContent = name;
   sel.value = 'custom';
-  setupNewModel(loadedGeom, isLiveReload);
 }
 
 // File Import (.STL, .OBJ, .3MF)
 document.getElementById('fileInput').addEventListener('change', async (e) => {
   const file = e.target.files[0];
+  e.target.value = ''; // so picking the same file again still fires 'change'
   if (!file) return;
+  await openModelFile(file, false);
+});
+
+// =========================================================
+// OPENING SCREEN, SAMPLE MODELS & DRAG-AND-DROP
+// =========================================================
+// The opening screen shows on every start. A model opened from it (button, drop or sample) closes it;
+// the logo brings it back. Files can be dropped on the window at any time; replacing a loaded model
+// asks first. Samples live in samples/samples.js (generated by scripts/build-samples.js) and are only
+// loaded when a sample is clicked.
+const MODEL_FILE_EXTENSIONS = ['stl', 'obj', '3mf'];
+let samplesScriptPromise = null;
+let confirmResolver = null;
+
+function isModelFileName(name) {
+  return MODEL_FILE_EXTENSIONS.includes(String(name || '').split('.').pop().toLowerCase());
+}
+
+function isSplashOpen() {
+  return document.getElementById('splashScreen').classList.contains('open');
+}
+
+function showSplash() {
+  const el = document.getElementById('splashScreen');
+  el.classList.add('open');
+  document.getElementById('btnSplashOpen').focus();
+}
+
+function hideSplash() {
+  document.getElementById('splashScreen').classList.remove('open');
+}
+
+// In-app replacement for confirm(): resolves true (OK) or false (Cancel / Esc / click outside)
+function showConfirm({ title, message, okText = 'OK' }) {
+  if (confirmResolver) confirmResolver(false);
+  document.getElementById('confirmTitle').textContent = title;
+  document.getElementById('confirmText').textContent = message;
+  document.getElementById('btnConfirmOk').textContent = okText;
+  document.getElementById('confirmModal').classList.add('open');
+  document.getElementById('btnConfirmOk').focus();
+  return new Promise(resolve => { confirmResolver = resolve; });
+}
+
+function isConfirmOpen() {
+  return document.getElementById('confirmModal').classList.contains('open');
+}
+
+function closeConfirm(result) {
+  document.getElementById('confirmModal').classList.remove('open');
+  const resolve = confirmResolver;
+  confirmResolver = null;
+  if (resolve) resolve(result);
+}
+
+document.getElementById('btnConfirmOk').addEventListener('click', () => closeConfirm(true));
+document.getElementById('btnConfirmCancel').addEventListener('click', () => closeConfirm(false));
+document.getElementById('confirmModal').addEventListener('mousedown', (e) => {
+  if (e.target.id === 'confirmModal') closeConfirm(false);
+});
+
+// Asks before a loaded model is replaced. Resolves true when there is nothing to lose.
+async function confirmReplaceModel() {
+  if (!ghostMesh) return true;
+  const watching = !!liveWatchHandle;
+  return showConfirm({
+    title: 'Replace the current model?',
+    message: 'The model you are working on and its settings will be replaced.' + (watching ? ' Live Watch will stop.' : ''),
+    okText: 'Replace'
+  });
+}
+
+// Settings as written in the page markup (the "standard" start), read from the elements' default values
+function getMarkupDefaultValue(el) {
+  if (el.tagName === 'SELECT') {
+    const opt = Array.from(el.options).find(o => o.defaultSelected) || el.options[0];
+    return opt ? opt.value : el.value;
+  }
+  return el.defaultValue;
+}
+
+// Applies the standard settings to the loaded model (keeps its size), like an undo step
+function applyMarkupDefaultSettings() {
+  const snap = buildCurrentStateSnapshot();
+  if (!snap) return;
+  const keep = ['dimX', 'dimY', 'dimZ', 'modelSink', 'unitSelect'];
+  UNDO_INPUT_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && !keep.includes(id)) snap.inputs[id] = getMarkupDefaultValue(el);
+  });
+  UNDO_CHECK_IDS.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) snap.checks[id] = el.defaultChecked;
+  });
+  applyUndoSnapshot(snap);
+  clearUndoHistory();
+  recordUndoSnapshot();
+}
+
+// Opens a dropped or picked model file. From the opening screen it starts with the standard settings;
+// in the workspace it keeps the current settings (handy when iterating on the same design).
+async function openModelFile(file, askFirst = true) {
+  if (!file) return;
+  if (!isModelFileName(file.name)) {
+    showError('Unsupported file type. Open an STL, OBJ or 3MF file.');
+    return;
+  }
+  if (askFirst && !(await confirmReplaceModel())) return;
+  const fromSplash = isSplashOpen();
+  if (liveWatchHandle) stopLiveFileWatch();
   try {
+    // Rib offsets and center holes belong to the parts of the previous model
+    Object.keys(waffleRibOffsets).forEach(k => delete waffleRibOffsets[k]);
+    Object.keys(partCenterHoles).forEach(k => delete partCenterHoles[k]);
     await applyLoadedModelFile(file, false);
+    if (fromSplash) applyMarkupDefaultSettings();
+    hideSplash();
   } catch (err) {
     showError('Failed to load file: ' + err.message);
   }
+}
+
+function loadSamplesScript() {
+  if (window.APP_SAMPLES) return Promise.resolve(window.APP_SAMPLES);
+  if (!samplesScriptPromise) {
+    samplesScriptPromise = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'samples/samples.js';
+      s.onload = () => window.APP_SAMPLES ? resolve(window.APP_SAMPLES) : reject(new Error('samples/samples.js is empty.'));
+      s.onerror = () => { samplesScriptPromise = null; reject(new Error('samples/samples.js could not be loaded.')); };
+      document.head.appendChild(s);
+    });
+  }
+  return samplesScriptPromise;
+}
+
+async function decodeSampleMesh(base64) {
+  const bytes = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Float32Array(await new Response(stream).arrayBuffer());
+}
+
+// Loads a sample model and applies its saved settings (technique, sheet, dowels, rib offsets...)
+async function openSample(sampleId, card = null) {
+  if (!(await confirmReplaceModel())) return;
+  if (card) card.classList.add('is-loading');
+  try {
+    const data = await loadSamplesScript();
+    const sample = data.samples.find(s => s.id === sampleId);
+    if (!sample || !data.meshes[sample.mesh]) throw new Error('unknown sample "' + sampleId + '".');
+    const positions = await decodeSampleMesh(data.meshes[sample.mesh]);
+    const geom = new THREE.BufferGeometry();
+    geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+    if (liveWatchHandle) stopLiveFileWatch();
+    setLoadedModelName(sample.name);
+    setupNewModel(geom);
+    if (sample.modelRotMatrix) {
+      const rot = new THREE.Matrix4().fromArray(sample.modelRotMatrix);
+      ghostMesh.geometry.applyMatrix4(rot);
+      modelRotMatrix.premultiply(rot);
+      recenterMeshPivot();
+    }
+
+    // Reuse the undo snapshot format: the sample's settings are applied exactly like an undo step
+    const snap = buildCurrentStateSnapshot();
+    snap.unit = sample.inputs.unitSelect || 'mm';
+    Object.assign(snap.inputs, sample.inputs);
+    Object.assign(snap.checks, sample.checks);
+    if (sample.meshPos) snap.meshPos = sample.meshPos.slice();
+    snap.dowels = (sample.dowels || [{ x: 0, y: 0 }]).map(d => ({ x: d.x, y: d.y }));
+    snap.selectedDowelIndex = 0;
+    snap.excludedSliceIds = [];
+    snap.waffleRibOffsets = Object.assign({}, sample.waffleRibOffsets || {});
+    snap.partCenterHoles = Object.assign({}, sample.partCenterHoles || {});
+    applyUndoSnapshot(snap);
+    clearUndoHistory();
+    recordUndoSnapshot();
+    hideSplash();
+  } catch (err) {
+    showError('Could not open the sample: ' + err.message);
+  } finally {
+    if (card) card.classList.remove('is-loading');
+  }
+}
+
+// New project: a fresh start (empty workspace, standard settings, opening screen). Reloading the page is
+// the one reset that cannot miss a piece of state; saved sheet presets and the language are kept.
+async function startNewProject() {
+  if (ghostMesh) {
+    const ok = await showConfirm({
+      title: 'Start a new project?',
+      message: 'The current model and all settings will be cleared.' + (liveWatchHandle ? ' Live Watch will stop.' : ''),
+      okText: 'New project'
+    });
+    if (!ok) return;
+  }
+  location.reload();
+}
+
+document.getElementById('btnNewProject').addEventListener('click', startNewProject);
+document.getElementById('btnSplashClose').addEventListener('click', hideSplash);
+document.getElementById('btnSplashOpen').addEventListener('click', () => document.getElementById('fileInput').click());
+document.querySelectorAll('.splash-sample').forEach(card => {
+  card.addEventListener('click', () => openSample(card.dataset.sample, card));
+});
+document.getElementById('brandLogo').addEventListener('click', showSplash);
+
+// Drag-and-drop anywhere on the window
+let dragDepth = 0;
+function dragHasFiles(e) {
+  return !!(e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files'));
+}
+function setDropOverlay(open) {
+  document.getElementById('dropOverlay').classList.toggle('open', open);
+}
+window.addEventListener('dragenter', (e) => {
+  if (!dragHasFiles(e)) return;
+  e.preventDefault();
+  dragDepth++;
+  setDropOverlay(true);
+});
+window.addEventListener('dragover', (e) => {
+  if (!dragHasFiles(e)) return;
+  e.preventDefault();
+  e.dataTransfer.dropEffect = 'copy';
+});
+window.addEventListener('dragleave', (e) => {
+  if (!dragHasFiles(e)) return;
+  dragDepth = Math.max(0, dragDepth - 1);
+  if (dragDepth === 0) setDropOverlay(false);
+});
+window.addEventListener('drop', (e) => {
+  if (!dragHasFiles(e)) return;
+  e.preventDefault();
+  dragDepth = 0;
+  setDropOverlay(false);
+  const files = Array.from(e.dataTransfer.files || []);
+  openModelFile(files.find(f => isModelFileName(f.name)) || files[0], true);
 });
 
 // =========================================================
@@ -7055,7 +7438,10 @@ function applyLightboxTransform() {
   if (!stage) return;
   stage.style.transformOrigin = 'center center';
   stage.style.transform = `translate(${lightboxPanX.toFixed(1)}px, ${lightboxPanY.toFixed(1)}px) scale(${lightboxZoom.toFixed(3)})`;
+  // Lines keep the same on-screen width at any zoom (see renderLightboxSheetContent), so labels stay readable
+  stage.style.setProperty('--lb-zoom', lightboxZoom.toFixed(4));
   if (badge) badge.innerText = `${Math.round(lightboxZoom * 100)}%`;
+  if (typeof drawMeasureOverlay === 'function') drawMeasureOverlay();
 }
 
 function resetLightboxView() {
@@ -7082,7 +7468,12 @@ function renderLightboxSheetContent() {
     svgEl.style.maxHeight = '100%';
     svgEl.style.maxWidth = '100%';
     svgEl.style.boxShadow = '0 6px 24px rgba(0,0,0,0.45)';
+    // vector-effect="non-scaling-stroke" ignores the CSS zoom of the stage, so divide the width by it
+    svgEl.querySelectorAll('[stroke-width]').forEach(el => {
+      el.style.strokeWidth = `calc(${parseFloat(el.getAttribute('stroke-width')) || 1}px / var(--lb-zoom, 1))`;
+    });
   }
+  if (typeof resetMeasure === 'function') resetMeasure();
 }
 
 function openSheetLightbox(sheetIdx) {
@@ -7096,6 +7487,7 @@ function openSheetLightbox(sheetIdx) {
 function closeSheetLightbox() {
   const lb = document.getElementById('sheetLightbox');
   if (lb) lb.classList.remove('open');
+  if (typeof setMeasureMode === 'function') setMeasureMode(false);
 }
 
 function stepSheetLightbox(delta) {
@@ -7152,6 +7544,177 @@ window.addEventListener('pointerup', () => {
     isLightboxPanning = false;
     lbViewport.classList.remove('panning');
   }
+});
+
+// =========================================================
+// SHEET RULER (MEASURE TOOL IN THE SHEET LIGHTBOX)
+// =========================================================
+// Click a cut line: its length. Click a point, then another: the distance (and X / Y difference).
+// A point click drops a selected line and a line click drops selected points; empty space clears.
+// Snapping distances are in screen pixels, so it feels the same on a 10 cm part and a 5 m one.
+const MEASURE_POINT_SNAP_PX = 9;
+const MEASURE_LINE_SNAP_PX = 6;
+let isMeasureMode = false;
+let measureState = { points: [], segment: null, hover: null };
+let measureGeomCache = null; // { stage svg element, polylines: [[{x,y}...], ...] } in sheet mm
+
+function resetMeasure() {
+  measureState = { points: [], segment: null, hover: null };
+  measureGeomCache = null;
+  drawMeasureOverlay();
+}
+
+function setMeasureMode(on) {
+  isMeasureMode = !!on;
+  document.getElementById('btnLightboxMeasure').classList.toggle('active', isMeasureMode);
+  document.getElementById('lightboxViewport').classList.toggle('measuring', isMeasureMode);
+  if (!isMeasureMode) resetMeasure();
+}
+
+// Cut outlines and dowel holes of the sheet shown in the lightbox (labels and guides are not measured)
+function getMeasureGeometry() {
+  const svgEl = document.querySelector('#lightboxStage svg');
+  if (!svgEl) return null;
+  if (measureGeomCache && measureGeomCache.svgEl === svgEl) return measureGeomCache;
+  const polylines = [];
+  svgEl.querySelectorAll('path[fill-rule="evenodd"], path[stroke="#16a34a"]').forEach(p => {
+    const tokens = (p.getAttribute('d') || '').match(/[A-Za-z]|-?\d*\.?\d+(?:e[-+]?\d+)?/g) || [];
+    let cur = null, start = null, cmd = '';
+    for (let i = 0; i < tokens.length; i++) {
+      const t = tokens[i];
+      if (/[A-Za-z]/.test(t)) {
+        cmd = t.toUpperCase();
+        if (cmd === 'Z' && cur && start) { cur.push({ x: start.x, y: start.y }); cur = null; }
+        continue;
+      }
+      const pt = { x: parseFloat(t), y: parseFloat(tokens[++i]) };
+      if (cmd === 'M') { cur = [pt]; start = pt; polylines.push(cur); cmd = 'L'; }
+      else if (cmd === 'L' && cur) cur.push(pt);
+    }
+  });
+  measureGeomCache = { svgEl, polylines };
+  return measureGeomCache;
+}
+
+// Screen <-> sheet mm mapping of the (zoomed) sheet
+function getSheetScreenMap() {
+  const svgEl = document.querySelector('#lightboxStage svg');
+  if (!svgEl) return null;
+  const r = svgEl.getBoundingClientRect();
+  const { sheetW, sheetH } = lastGeneratedSheetsData;
+  if (!r.width || !sheetW) return null;
+  return { left: r.left, top: r.top, sx: r.width / sheetW, sy: r.height / sheetH };
+}
+
+// Finds what a click at screen (clientX, clientY) refers to: a point, a line segment or nothing
+function findMeasureTarget(clientX, clientY) {
+  const geo = getMeasureGeometry();
+  const map = getSheetScreenMap();
+  if (!geo || !map) return null;
+  const px = (clientX - map.left) / map.sx, py = (clientY - map.top) / map.sy;
+  const pointTol = MEASURE_POINT_SNAP_PX / map.sx, lineTol = MEASURE_LINE_SNAP_PX / map.sx;
+  let bestPoint = null, bestPointD = pointTol, bestSeg = null, bestSegD = lineTol;
+  geo.polylines.forEach(pl => {
+    for (let i = 0; i < pl.length; i++) {
+      const a = pl[i];
+      const dp = Math.hypot(a.x - px, a.y - py);
+      if (dp < bestPointD) { bestPointD = dp; bestPoint = a; }
+      if (i === 0) continue;
+      const b = pl[i - 1];
+      const vx = a.x - b.x, vy = a.y - b.y, len2 = vx * vx + vy * vy;
+      if (len2 < 1e-12) continue;
+      const tt = Math.max(0, Math.min(1, ((px - b.x) * vx + (py - b.y) * vy) / len2));
+      const ds = Math.hypot(b.x + vx * tt - px, b.y + vy * tt - py);
+      if (ds < bestSegD) { bestSegD = ds; bestSeg = { a: b, b: a }; }
+    }
+  });
+  // A corner wins only when the cursor is clearly nearer to it than to the line (else short lines could not be picked)
+  if (bestPoint && (!bestSeg || (bestPointD - bestSegD) * map.sx <= 4)) return { type: 'point', point: bestPoint };
+  if (bestSeg) return { type: 'segment', segment: bestSeg };
+  return null;
+}
+
+function handleMeasureClick(clientX, clientY) {
+  const target = findMeasureTarget(clientX, clientY);
+  if (!target) {
+    measureState.points = [];
+    measureState.segment = null;
+  } else if (target.type === 'point') {
+    measureState.segment = null;
+    if (measureState.points.length >= 2) measureState.points = [];
+    measureState.points.push(target.point);
+  } else {
+    measureState.points = [];
+    measureState.segment = target.segment;
+  }
+  drawMeasureOverlay();
+}
+
+function formatMeasureLength(mm) {
+  const unit = currentUnit || 'mm';
+  return `${Number(fromMM(mm)).toFixed(unit === 'in' ? 3 : 2)} ${unit}`;
+}
+
+function getMeasureReadoutText() {
+  const st = measureState;
+  if (st.segment) {
+    return 'Line: ' + formatMeasureLength(Math.hypot(st.segment.b.x - st.segment.a.x, st.segment.b.y - st.segment.a.y));
+  }
+  if (st.points.length === 2) {
+    const [a, b] = st.points;
+    const dx = Math.abs(b.x - a.x), dy = Math.abs(b.y - a.y);
+    return `Distance: ${formatMeasureLength(Math.hypot(dx, dy))}  (X ${formatMeasureLength(dx)}, Y ${formatMeasureLength(dy)})`;
+  }
+  if (st.points.length === 1) return 'Pick a second point';
+  return isMeasureMode ? 'Click a line or a point' : '';
+}
+
+function drawMeasureOverlay() {
+  const overlay = document.getElementById('measureOverlay');
+  const readout = document.getElementById('measureReadout');
+  if (!overlay) return;
+  if (readout) readout.textContent = getMeasureReadoutText();
+  const map = isMeasureMode ? getSheetScreenMap() : null;
+  if (!map) { overlay.innerHTML = ''; return; }
+  const vr = overlay.getBoundingClientRect();
+  const X = p => (map.left + p.x * map.sx - vr.left).toFixed(1);
+  const Y = p => (map.top + p.y * map.sy - vr.top).toFixed(1);
+  let out = '';
+  const h = measureState.hover;
+  if (h && h.type === 'segment') out += `<line x1="${X(h.segment.a)}" y1="${Y(h.segment.a)}" x2="${X(h.segment.b)}" y2="${Y(h.segment.b)}" stroke="#06b6d4" stroke-width="5" stroke-opacity="0.35" stroke-linecap="round"/>`;
+  if (h && h.type === 'point') out += `<circle cx="${X(h.point)}" cy="${Y(h.point)}" r="6" fill="none" stroke="#06b6d4" stroke-width="1.5"/>`;
+  const s = measureState.segment;
+  if (s) out += `<line x1="${X(s.a)}" y1="${Y(s.a)}" x2="${X(s.b)}" y2="${Y(s.b)}" stroke="#0891b2" stroke-width="3" stroke-linecap="round"/>`;
+  const pts = measureState.points;
+  if (pts.length === 2) out += `<line x1="${X(pts[0])}" y1="${Y(pts[0])}" x2="${X(pts[1])}" y2="${Y(pts[1])}" stroke="#0891b2" stroke-width="1.5" stroke-dasharray="6 4"/>`;
+  pts.forEach(p => { out += `<circle cx="${X(p)}" cy="${Y(p)}" r="4.5" fill="#0891b2" stroke="#fff" stroke-width="1.5"/>`; });
+  overlay.innerHTML = out;
+}
+
+document.getElementById('btnLightboxMeasure').addEventListener('click', (e) => {
+  e.stopPropagation();
+  setMeasureMode(!isMeasureMode);
+});
+
+// A click (pointer released close to where it went down) measures; a drag still pans the sheet
+let measurePointerDown = null;
+lbViewport.addEventListener('pointerdown', (e) => {
+  measurePointerDown = (e.button === 0) ? { x: e.clientX, y: e.clientY } : null;
+});
+lbViewport.addEventListener('pointerup', (e) => {
+  if (!isMeasureMode || !measurePointerDown || e.target.closest('button')) return;
+  if (Math.hypot(e.clientX - measurePointerDown.x, e.clientY - measurePointerDown.y) < 5) handleMeasureClick(e.clientX, e.clientY);
+  measurePointerDown = null;
+});
+lbViewport.addEventListener('pointermove', (e) => {
+  if (!isMeasureMode || isLightboxPanning) return;
+  measureState.hover = findMeasureTarget(e.clientX, e.clientY);
+  drawMeasureOverlay();
+});
+lbViewport.addEventListener('pointerleave', () => {
+  if (!isMeasureMode) return;
+  measureState.hover = null;
+  drawMeasureOverlay();
 });
 
 function render2DSheets() {
@@ -7768,8 +8331,19 @@ const mouse = new THREE.Vector2();
 let currentTool = 'select';
 let pointerDownPos = { x: 0, y: 0 };
 
+// Lay Flat shows the raw model (faces are easier to see); leaving it restores the previous view
+let rawViewBeforeLayFlat = null;
+
 function setTool(mode, keepGimbal = false) {
+  const wasLayFlat = (currentTool === 'layFlat');
   currentTool = mode;
+  if (mode === 'layFlat' && !wasLayFlat && ghostMesh) {
+    rawViewBeforeLayFlat = isInspectingRawModel;
+    setRawModelInspect(true);
+  } else if (mode !== 'layFlat' && wasLayFlat && rawViewBeforeLayFlat !== null) {
+    setRawModelInspect(rawViewBeforeLayFlat);
+    rawViewBeforeLayFlat = null;
+  }
   document.getElementById('statusBanner').style.display = (mode === 'layFlat') ? 'block' : 'none';
   document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
 
@@ -7859,12 +8433,24 @@ document.getElementById('helpModal').addEventListener('mousedown', (e) => {
 });
 
 window.addEventListener('keydown', (e) => {
+  if (isConfirmOpen()) {
+    if (e.key === 'Escape') { e.preventDefault(); closeConfirm(false); }
+    return;
+  }
+  if (isSplashOpen()) {
+    if (e.key === 'Escape') { e.preventDefault(); hideSplash(); }
+    return; // workspace shortcuts are off while the opening screen is shown
+  }
   const hm = document.getElementById('helpModal');
   if (hm && hm.classList.contains('open')) {
     if (e.key === 'Escape') { e.preventDefault(); closeHelpModal(); return; }
   }
   const lb = document.getElementById('sheetLightbox');
   if (lb && lb.classList.contains('open')) {
+    if (e.key === 'Escape' && isMeasureMode && (measureState.points.length || measureState.segment)) {
+      e.preventDefault(); measureState.points = []; measureState.segment = null; drawMeasureOverlay(); return;
+    }
+    if (e.key === 'm' || e.key === 'M') { e.preventDefault(); setMeasureMode(!isMeasureMode); return; }
     if (e.key === 'Escape') { e.preventDefault(); closeSheetLightbox(); return; }
     if (e.key === 'ArrowLeft') { e.preventDefault(); stepSheetLightbox(-1); return; }
     if (e.key === 'ArrowRight') { e.preventDefault(); stepSheetLightbox(1); return; }

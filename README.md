@@ -23,7 +23,7 @@ Full list of changes: [CHANGELOG.md](CHANGELOG.md).
 ## Getting started
 1. Download this repository (green **Code** button → **Download ZIP**) and unzip it.
 2. Open `index.html` in **Google Chrome** or **Microsoft Edge** (Firefox and Safari work too, except Live Watch).
-3. Click **Import** and choose your model (`.STL`, `.OBJ` or `.3MF`).
+3. On the opening screen, click **Open model…** or drop your model (`.STL`, `.OBJ` or `.3MF`) anywhere on the window. Or click a sample to see a finished result first.
 4. Set your sheet size and material thickness, pick a construction technique, and export.
 
 > Once downloaded, it works without an internet connection.
@@ -77,7 +77,7 @@ Vertical fins around a center axis (`R-1…R-n`) plus horizontal rings (`Z-1…Z
 
 ### For all techniques
 - **CNC corner relief:** T-Bone or Dog-Bone corners based on your tool diameter, plus lead-in chamfers (Notch Factor) on slot openings.
-- **Slot offset** for a tighter or looser fit.
+- **Slot offset** for a tighter or looser fit: it is added to every slot and dowel hole width, so a negative value also compensates the laser kerf. Kerf for the outer outlines is best set in your laser or CAM software (for example LightBurn's kerf offset); setting it in both places would count it twice.
 
 ---
 

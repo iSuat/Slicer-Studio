@@ -16,6 +16,19 @@ test('main script has valid JavaScript syntax', () => {
   assert.doesNotThrow(() => new Function(script));
 });
 
+test('every local <img src> and the sample files exist', () => {
+  const srcs = [...markup.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/gi)].map(m => m[1]).filter(s => !/^(https?:|data:)/i.test(s));
+  assert.ok(srcs.length > 0);
+  for (const src of srcs) assert.ok(fs.existsSync(path.join(ROOT, src)), `missing image: ${src}`);
+  const ctx = { window: {} };
+  vm.createContext(ctx);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'samples', 'samples.js'), 'utf8'), ctx);
+  const data = ctx.window.APP_SAMPLES;
+  const cards = [...markup.matchAll(/data-sample="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(cards, Array.from(data.samples, s => s.id), 'opening screen cards match samples/samples.js');
+  for (const s of data.samples) assert.ok(data.meshes[s.mesh], `${s.id}: mesh "${s.mesh}" missing`);
+});
+
 test('every <script src> is a local file that exists (no CDN at runtime)', () => {
   const srcs = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/gi)].map(m => m[1]);
   assert.ok(srcs.length > 0);

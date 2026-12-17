@@ -2,3 +2,4 @@ Backup/
 _to-remove/
 node_modules/
 .claude/
+tests/models/

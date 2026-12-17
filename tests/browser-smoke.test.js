@@ -55,6 +55,14 @@ test('app runs end to end in a real browser', { skip: chromium ? false : 'playwr
       assert.deepEqual(pageErrors, []);
     });
 
+    await t.test('the opening screen shows on start and closes with the × button', async () => {
+      assert.equal(await page.isVisible('#splashScreen'), true);
+      const thumbsOk = await page.$$eval('.splash-sample img', imgs => imgs.map(i => i.complete && i.naturalWidth > 0));
+      assert.deepEqual(thumbsOk, [true, true, true], 'sample thumbnails load');
+      await page.click('#btnSplashClose');
+      assert.equal(await page.isVisible('#splashScreen'), false);
+    });
+
     await t.test('pipeline output matches the recorded golden results', async () => {
       const actual = await page.evaluate(async () => {
         const fixtures = window.buildTestFixtures(THREE);
@@ -189,6 +197,164 @@ test('app runs end to end in a real browser', { skip: chromium ? false : 'playwr
       });
       assert.match(res.message || '', /incomplete/i);
       assert.equal(res.after, res.before);
+    });
+
+    await t.test('each sample opens with its technique and settings', async () => {
+      await page.click('#brandLogo');
+      assert.equal(await page.isVisible('#splashScreen'), true, 'logo reopens the opening screen');
+      const expected = { 'chair-stacked': 'stacked', 'chair-interlocked': 'waffle', 'lamp-radial': 'radial' };
+      for (const [id, mode] of Object.entries(expected)) {
+        if (!(await page.isVisible('#splashScreen'))) await page.click('#brandLogo');
+        await page.click(`.splash-sample[data-sample="${id}"]`);
+        if (await page.isVisible('#confirmModal')) await page.click('#btnConfirmOk');
+        await page.waitForFunction(() => !document.getElementById('splashScreen').classList.contains('open'));
+        const res = await page.evaluate(() => ({
+          mode: document.getElementById('modeSelect').value,
+          name: document.getElementById('presetSelect').selectedOptions[0].textContent,
+          parts: computedSlices.length,
+          holes: Object.keys(partCenterHoles).length,
+          history: undoHistoryStack.length
+        }));
+        assert.equal(res.mode, mode, id);
+        assert.ok(res.parts > 0, id + ' produced parts');
+        assert.ok(!/rear|cone/i.test(res.name), id + ' name');
+        assert.equal(res.history, 1, id + ' starts a fresh undo history');
+        if (id === 'lamp-radial') assert.equal(res.holes, 5, 'lamp keeps its ring center holes');
+      }
+    });
+
+    await t.test('dropping a file asks before replacing, then opens it; other files are refused', async () => {
+      const res = await page.evaluate(async () => {
+        const buf = window.geometryToBinaryStl(window.buildTestFixtures(THREE)['sphere-400']);
+        const drop = (file) => {
+          const dt = new DataTransfer();
+          dt.items.add(file);
+          const target = document.querySelector('canvas');
+          for (const type of ['dragenter', 'dragover', 'drop']) target.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer: dt }));
+        };
+        const wait = (ms) => new Promise(r => setTimeout(r, ms));
+        const out = {};
+        const dt = new DataTransfer();
+        dt.items.add(new File([buf], 'ball.stl'));
+        document.querySelector('canvas').dispatchEvent(new DragEvent('dragenter', { bubbles: true, cancelable: true, dataTransfer: dt }));
+        out.overlay = document.getElementById('dropOverlay').classList.contains('open');
+        drop(new File([buf], 'ball.stl'));
+        await wait(50);
+        out.overlayAfter = document.getElementById('dropOverlay').classList.contains('open');
+        out.asked = isConfirmOpen();
+        document.getElementById('btnConfirmCancel').click();
+        await wait(50);
+        out.keptOld = document.getElementById('presetSelect').selectedOptions[0].textContent;
+        drop(new File([buf], 'ball.stl'));
+        await wait(50);
+        document.getElementById('btnConfirmOk').click();
+        for (let i = 0; i < 100 && document.getElementById('presetSelect').selectedOptions[0].textContent !== 'ball.stl'; i++) await wait(50);
+        out.opened = document.getElementById('presetSelect').selectedOptions[0].textContent;
+        out.keptTechnique = document.getElementById('modeSelect').value;
+        out.holesCleared = Object.keys(partCenterHoles).length === 0 && Object.keys(waffleRibOffsets).length === 0;
+
+        showSplash();
+        drop(new File([buf], 'ball2.stl'));
+        await wait(50);
+        document.getElementById('btnConfirmOk').click();
+        for (let i = 0; i < 100 && isSplashOpen(); i++) await wait(50);
+        out.fromSplashTechnique = document.getElementById('modeSelect').value;
+
+        const before = document.getElementById('presetSelect').selectedOptions[0].textContent;
+        drop(new File(['hello'], 'notes.txt'));
+        await wait(50);
+        out.refusedKeepsModel = document.getElementById('presetSelect').selectedOptions[0].textContent === before && !isConfirmOpen();
+        return out;
+      });
+      assert.equal(res.overlay, true, 'grey drop overlay while dragging');
+      assert.equal(res.overlayAfter, false);
+      assert.equal(res.asked, true, 'asks before replacing a loaded model');
+      assert.equal(res.keptOld, 'Lamp', 'Cancel keeps the current model');
+      assert.equal(res.opened, 'ball.stl');
+      assert.equal(res.keptTechnique, 'radial', 'a drop in the workspace keeps the current settings');
+      assert.equal(res.holesCleared, true, 'per-part edits of the old model are cleared');
+      assert.equal(res.fromSplashTechnique, 'stacked', 'a file opened from the opening screen starts with the standard settings');
+      assert.equal(res.refusedKeepsModel, true);
+      await page.evaluate(() => { document.getElementById('errorToast').style.display = 'none'; });
+    });
+
+    await t.test('a tall model opened after a small one is viewed from above, not from under the bed', async () => {
+      const camZ = await page.evaluate(async () => {
+        const small = window.geometryToBinaryStl(new THREE.BoxGeometry(40, 40, 40).toNonIndexed());
+        await openModelFile(new File([small], 'small.stl'), false);
+        const tall = window.geometryToBinaryStl(new THREE.CylinderGeometry(100, 100, 900, 48).rotateX(Math.PI / 2).toNonIndexed());
+        await openModelFile(new File([tall], 'tall.stl'), false);
+        return camera.position.z - orbit.target.z;
+      });
+      assert.ok(camZ > 0, 'camera is above the model center (got ' + camZ + ')');
+    });
+
+    await t.test('Lay Flat shows the raw model and leaving it restores the view', async () => {
+      const res = await page.evaluate(() => {
+        setTool('layFlat');
+        const during = { raw: isInspectingRawModel, slices: slicesGroup.visible };
+        setTool('select');
+        return { during, after: { raw: isInspectingRawModel, slices: slicesGroup.visible } };
+      });
+      assert.deepEqual(res.during, { raw: true, slices: false });
+      assert.deepEqual(res.after, { raw: false, slices: true });
+    });
+
+    await t.test('sheet ruler measures a line and the distance between two corners', async () => {
+      const res = await page.evaluate(async () => {
+        const opening = openSample('lamp-radial');
+        await new Promise(r => setTimeout(r, 50));
+        if (isConfirmOpen()) closeConfirm(true);
+        await opening;
+        await new Promise(r => setTimeout(r, 300));
+        openSheetLightbox(0);
+        setMeasureMode(true);
+        const out = {};
+        for (const zoom of [1, 8]) {
+          lightboxZoom = zoom; lightboxPanX = 0; lightboxPanY = 0; applyLightboxTransform();
+          const geo = getMeasureGeometry(), map = getSheetScreenMap();
+          const toS = p => ({ x: map.left + p.x * map.sx, y: map.top + p.y * map.sy });
+          const vr = document.getElementById('lightboxViewport').getBoundingClientRect();
+          const inView = p => { const q = toS(p); return q.x > vr.left + 20 && q.x < vr.right - 20 && q.y > vr.top + 20 && q.y < vr.bottom - 20; };
+          let best = null;
+          geo.polylines.forEach(pl => { for (let i = 1; i < pl.length; i++) {
+            const L = Math.hypot(pl[i].x - pl[i - 1].x, pl[i].y - pl[i - 1].y);
+            const m = { x: (pl[i].x + pl[i - 1].x) / 2, y: (pl[i].y + pl[i - 1].y) / 2 };
+            if (inView(m) && (!best || L > best.L)) best = { L, m, a: pl[i - 1], b: pl[i] };
+          } });
+          handleMeasureClick(toS(best.m).x + 1, toS(best.m).y + 1);
+          const line = document.getElementById('measureReadout').textContent;
+          handleMeasureClick(toS(best.a).x + 2, toS(best.a).y - 2);
+          handleMeasureClick(toS(best.b).x - 2, toS(best.b).y + 2);
+          const dist = document.getElementById('measureReadout').textContent;
+          handleMeasureClick(vr.left + 3, vr.top + 3);
+          const cleared = document.getElementById('measureReadout').textContent;
+          const sw = parseFloat(getComputedStyle(document.querySelector('#lightboxStage svg path[fill-rule="evenodd"]')).strokeWidth) * zoom;
+          out[zoom] = { line, dist, cleared, expect: best.L.toFixed(2), screenStroke: +sw.toFixed(2) };
+        }
+        closeSheetLightbox();
+        return out;
+      });
+      for (const zoom of ['1', '8']) {
+        const r = res[zoom];
+        assert.equal(r.line, 'Line: ' + r.expect + ' mm', 'line length at zoom ' + zoom);
+        assert.match(r.dist, new RegExp('^Distance: ' + r.expect.replace('.', '\\.') + ' mm'), 'corner distance at zoom ' + zoom);
+        assert.equal(r.cleared, 'Click a line or a point');
+        assert.equal(r.screenStroke, 1.35, 'line width on screen stays the same at zoom ' + zoom);
+      }
+    });
+
+    await t.test('New project asks first and keeps the work when cancelled', async () => {
+      const res = await page.evaluate(async () => {
+        const p = startNewProject();
+        await new Promise(r => setTimeout(r, 50));
+        const asked = isConfirmOpen() && document.getElementById('confirmTitle').textContent;
+        closeConfirm(false);
+        await p;
+        return { asked, stillLoaded: !!ghostMesh };
+      });
+      assert.equal(res.asked, 'Start a new project?');
+      assert.ok(res.stillLoaded);
     });
 
     await t.test('app name is filled in from APP_NAME', async () => {

@@ -4,7 +4,21 @@ What shipped, by release. Plans are in [ROADMAP.md](ROADMAP.md).
 
 ## Unreleased
 
-Nothing yet.
+### Added
+- **Opening screen:** the app starts with a welcome screen: open a model, drop one, or start from a sample. Close it with **×** or `Esc`; click the logo to bring it back.
+- **Sample models:** Organic Chair (Stacked and Interlocked) and Lamp (Radial), each opening with ready-made settings so you see a finished result right away.
+- **Drag and drop:** drop an STL, OBJ or 3MF file anywhere on the window, at any time. The screen dims and shows a drop target; if a model is already loaded you are asked before it is replaced. A file opened from the opening screen starts with the standard settings; one dropped on the workspace keeps your current settings.
+
+- **New project** button in the top bar: clears the model and returns every setting to the standard start (asks first when a model is open). Saved sheet presets and the language are kept.
+- **Measure** in the full-screen sheet view (📏 or the M key): click a cut line to see its length, or two corners to see the distance between them, with the X and Y difference. Snapping works the same on a small part and a large one.
+
+### Changed
+- In the full-screen sheet view, lines keep the same thin width at every zoom, so labels stay readable.
+- The **Slot Offset** tooltip and the README explain that it is also the kerf control for slots and dowel holes; outline kerf belongs in the laser or CAM software.
+- **Lay Flat** shows the raw model while the tool is active, so flat faces are easier to see; leaving the tool restores the previous view.
+
+### Fixed
+- A tall model opened after a small one could be shown from below the bed.
 
 ## 1.6 beta — 2026-12-17
 
