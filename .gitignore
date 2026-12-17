@@ -1,2 +1,4 @@
 Backup/
-Fusion360_Plugin/
+_to-remove/
+node_modules/
+.claude/

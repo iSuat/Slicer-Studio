@@ -1,0 +1,17 @@
+{
+  "name": "openslicer-studio",
+  "private": true,
+  "description": "Development tooling only (tests). The app itself has no build step and no runtime dependencies.",
+  "license": "GPL-3.0-only",
+  "scripts": {
+    "test": "node --test \"tests/*.test.js\"",
+    "test:fast": "node --test tests/static.test.js tests/slice-engine.test.js",
+    "test:update-golden": "node -e \"process.env.UPDATE_GOLDEN='1';require('child_process').execSync('node --test tests/slice-engine.test.js tests/browser-smoke.test.js',{stdio:'inherit',env:process.env})\""
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

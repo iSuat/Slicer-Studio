@@ -1,0 +1,203 @@
+// Browser smoke test: opens the real app in headless Chromium and runs the whole pipeline.
+//
+//   npx playwright install chromium     (once)
+//   node --test tests/browser-smoke.test.js
+//   UPDATE_GOLDEN=1 node --test tests/browser-smoke.test.js   (re-record after an intended change)
+//
+// Checks: the page opens without errors and without any internet request; fixtures load through the
+// app's own importer; Stacked / Interlocked / Radial (plus Hollow and Dowels) produce the recorded
+// parts (tests/golden/pipeline.json); DXF / SVG / EPS / ZIP / 3MF / STL exports work; file-name XSS and
+// truncated STL files are handled.
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+const http = require('http');
+const { ROOT } = require('./lib/app-source');
+
+let chromium;
+try { ({ chromium } = require('playwright')); } catch (_) { chromium = null; }
+
+const GOLDEN_FILE = path.join(__dirname, 'golden', 'pipeline.json');
+const UPDATE = !!process.env.UPDATE_GOLDEN;
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.svg': 'image/svg+xml', '.json': 'application/json', '.css': 'text/css' };
+
+function startServer() {
+  const server = http.createServer((req, res) => {
+    const rel = decodeURIComponent(new URL(req.url, 'http://x').pathname).replace(/^\/+/, '') || 'index.html';
+    const file = path.resolve(ROOT, rel);
+    if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end(); return; }
+    res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+    fs.createReadStream(file).pipe(res);
+  });
+  return new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server)));
+}
+
+test('app runs end to end in a real browser', { skip: chromium ? false : 'playwright is not installed (npm install)' }, async (t) => {
+  const server = await startServer();
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const browser = await chromium.launch();
+  const context = await browser.newContext({ acceptDownloads: true });
+  const page = await context.newPage();
+  const externalRequests = [], pageErrors = [], consoleErrors = [];
+  page.on('request', r => { if (!r.url().startsWith(base) && !r.url().startsWith('blob:') && !r.url().startsWith('data:')) externalRequests.push(r.url()); });
+  page.on('pageerror', e => pageErrors.push(String(e)));
+  page.on('console', m => { if (m.type() === 'error') consoleErrors.push(m.text()); });
+
+  try {
+    await page.goto(`${base}/index.html`);
+    await page.waitForFunction(() => typeof runSlicer === 'function' && typeof THREE !== 'undefined' && typeof ClipperLib !== 'undefined');
+    await page.addScriptTag({ path: path.join(__dirname, 'lib', 'fixtures.js') });
+
+    await t.test('page opens offline-ready (no internet requests, no errors)', () => {
+      assert.deepEqual(externalRequests, []);
+      assert.deepEqual(pageErrors, []);
+    });
+
+    await t.test('pipeline output matches the recorded golden results', async () => {
+      const actual = await page.evaluate(async () => {
+        const fixtures = window.buildTestFixtures(THREE);
+        const names = ['torus-400', 'vase-180', 'two-blocks-220', 'plate-25-holes'];
+        const r3 = v => Math.round(v * 1000) / 1000;
+        async function digest() {
+          const all = [...computedSlices, ...computedWasherSlices];
+          const data = all.map(s => [s.id,
+            ...[s.outerLoops, s.meshHoles, s.hollowHoles || [], s.dowelHoles || []].map(ls => (ls || []).map(l => l.map(p => [r3(p.x), r3(p.y)])))]);
+          const bytes = new TextEncoder().encode(JSON.stringify(data));
+          const h = await crypto.subtle.digest('SHA-256', bytes);
+          const hash = [...new Uint8Array(h)].slice(0, 8).map(b => b.toString(16).padStart(2, '0')).join('');
+          const dowelHoles = computedSlices.reduce((n, s) => n + (s.dowelHoles || []).length, 0);
+          return { parts: computedSlices.length, washers: computedWasherSlices.length, dowelHoles, sheets: lastGeneratedSheetsData.sheets.length, hash };
+        }
+        const set = (id, v) => { const el = document.getElementById(id); if (el.type === 'checkbox') el.checked = v; else el.value = v; };
+        const out = {};
+        for (const name of names) {
+          await applyLoadedModelFile(new File([window.geometryToBinaryStl(fixtures[name])], `${name}.stl`));
+          const runs = [
+            ['stacked', () => { set('modeSelect', 'stacked'); set('chkHollow', false); set('chkDowels', false); }],
+            ['stacked+hollow', () => { set('modeSelect', 'stacked'); set('chkHollow', true); set('chkDowels', false); }],
+            // The default dowel sits at (0, 0), which is empty space in these models: use the app's automatic placement
+            ['stacked+dowels', () => { set('modeSelect', 'stacked'); set('chkHollow', false); runSlicer(); document.getElementById('btnAutoDowel').click(); setDowelEditMode(false); }],
+            ['waffle', () => { set('modeSelect', 'waffle'); set('chkHollow', false); set('chkDowels', false); }],
+            ['radial', () => { set('modeSelect', 'radial'); }],
+          ];
+          for (const [label, apply] of runs) {
+            apply();
+            runSlicer();
+            out[`${name}|${label}`] = await digest();
+          }
+        }
+        set('modeSelect', 'stacked'); set('chkHollow', false); set('chkDowels', false);
+        return out;
+      });
+
+      if (UPDATE || !fs.existsSync(GOLDEN_FILE)) {
+        fs.mkdirSync(path.dirname(GOLDEN_FILE), { recursive: true });
+        fs.writeFileSync(GOLDEN_FILE, JSON.stringify(actual, null, 1) + '\n');
+        if (!UPDATE) assert.fail(`Golden file did not exist; recorded ${Object.keys(actual).length} cases. Review and commit it.`);
+        return;
+      }
+      const expected = JSON.parse(fs.readFileSync(GOLDEN_FILE, 'utf8'));
+      const diffs = [...new Set([...Object.keys(expected), ...Object.keys(actual)])]
+        .filter(k => JSON.stringify(expected[k]) !== JSON.stringify(actual[k]))
+        .map(k => `${k}\n    expected ${JSON.stringify(expected[k])}\n    actual   ${JSON.stringify(actual[k])}`);
+      assert.equal(diffs.length, 0, `${diffs.length} pipeline result(s) changed. If intended, run with UPDATE_GOLDEN=1 and commit the golden file.\n${diffs.join('\n')}`);
+    });
+
+    await t.test('Hollow and Dowels actually change the parts', () => {
+      const g = JSON.parse(fs.readFileSync(GOLDEN_FILE, 'utf8'));
+      assert.notEqual(g['torus-400|stacked+hollow'].hash, g['torus-400|stacked'].hash, 'hollow changes the torus');
+      assert.notEqual(g['two-blocks-220|stacked+hollow'].hash, g['two-blocks-220|stacked'].hash, 'hollow changes the blocks');
+      for (const name of ['torus-400', 'two-blocks-220']) {
+        assert.ok(g[`${name}|stacked+dowels`].dowelHoles > 0, `${name}: automatic dowels drill holes`);
+      }
+    });
+
+    await t.test('every technique produces parts', async () => {
+      const counts = await page.evaluate(async () => {
+        const g = window.buildTestFixtures(THREE)['vase-180'];
+        await applyLoadedModelFile(new File([window.geometryToBinaryStl(g)], 'vase.stl'));
+        const res = {};
+        for (const m of ['stacked', 'waffle', 'radial']) { document.getElementById('modeSelect').value = m; runSlicer(); res[m] = computedSlices.length; }
+        document.getElementById('modeSelect').value = 'stacked'; runSlicer();
+        return res;
+      });
+      for (const [m, n] of Object.entries(counts)) assert.ok(n > 0, `${m} produced no parts`);
+    });
+
+    await t.test('sheet exports (DXF / SVG / EPS) are well formed', async () => {
+      const out = await page.evaluate(() => {
+        const { sheets, sheetW, sheetH } = generateSheetsData();
+        return {
+          sheets: sheets.length,
+          dxf: buildSheetContentByFormat(sheets[0], sheetW, sheetH, 'dxf').content,
+          svg: buildSheetContentByFormat(sheets[0], sheetW, sheetH, 'svg').content,
+          eps: buildSheetContentByFormat(sheets[0], sheetW, sheetH, 'eps').content,
+        };
+      });
+      assert.ok(out.sheets > 0);
+      assert.match(out.dxf, /^0\r?\nSECTION/);
+      assert.match(out.dxf, /AC1009/);
+      assert.match(out.dxf, /OUTER_CUT/);
+      assert.match(out.dxf, /0\r?\nEOF\s*$/);
+      assert.match(out.svg, /^<\?xml|^<svg/);
+      assert.match(out.svg, /<\/svg>\s*$/);
+      assert.match(out.eps, /^%!PS-Adobe/);
+    });
+
+    await t.test('ZIP, 3MF and STL downloads are produced', async () => {
+      const grab = async (trigger) => {
+        const [dl] = await Promise.all([page.waitForEvent('download'), page.evaluate(trigger)]);
+        const file = await dl.path();
+        return { name: dl.suggestedFilename(), bytes: fs.readFileSync(file) };
+      };
+      const zip = await grab(() => document.getElementById('btnExportZip').click());
+      assert.match(zip.name, /\.zip$/);
+      assert.equal(zip.bytes.subarray(0, 2).toString(), 'PK');
+
+      const m3f = await grab(() => export3DSlices3MF());
+      assert.match(m3f.name, /\.3mf$/);
+      assert.equal(m3f.bytes.subarray(0, 2).toString(), 'PK');
+      assert.ok(m3f.bytes.includes(Buffer.from('3D/3dmodel.model')), '3MF contains the model part');
+
+      const stl = await grab(() => export3DSlicesSTL());
+      assert.match(stl.name, /\.stl$/);
+      const tris = stl.bytes.readUInt32LE(80);
+      assert.ok(tris > 0);
+      assert.equal(stl.bytes.length, 84 + tris * 50, 'binary STL size matches its triangle count');
+    });
+
+    await t.test('a file name with HTML is shown as text, not run', async () => {
+      const res = await page.evaluate(async () => {
+        const g = window.buildTestFixtures(THREE)['plate-25-holes'];
+        await applyLoadedModelFile(new File([window.geometryToBinaryStl(g)], '<img src=x onerror=window.__xss=1>.stl'));
+        await new Promise(r => setTimeout(r, 200));
+        return { xss: typeof window.__xss, text: document.getElementById('sbModel').textContent };
+      });
+      assert.equal(res.xss, 'undefined');
+      assert.ok(res.text.includes('<img src=x'), 'name visible as plain text');
+    });
+
+    await t.test('a truncated STL is rejected and the current model is kept', async () => {
+      const res = await page.evaluate(async () => {
+        const buf = window.geometryToBinaryStl(window.buildTestFixtures(THREE)['torus-400']);
+        const before = document.getElementById('dimX').value;
+        let message = null;
+        try { await applyLoadedModelFile(new File([buf.slice(0, 5000)], 'broken.stl')); } catch (e) { message = e.message; }
+        return { message, before, after: document.getElementById('dimX').value };
+      });
+      assert.match(res.message || '', /incomplete/i);
+      assert.equal(res.after, res.before);
+    });
+
+    await t.test('no errors and still no internet requests after all of the above', () => {
+      assert.deepEqual(pageErrors, []);
+      assert.deepEqual(consoleErrors, []);
+      assert.deepEqual(externalRequests, []);
+    });
+  } finally {
+    await browser.close();
+    server.close();
+  }
+});

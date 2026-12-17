@@ -1,0 +1,1850 @@
+{
+ "sphere-400|Z|0": {
+  "outer": 1,
+  "holes": 0,
+  "points": 68,
+  "area": 26244.03,
+  "hash": "aa1388dab9be525a"
+ },
+ "sphere-400|Z|1": {
+  "outer": 1,
+  "holes": 0,
+  "points": 110,
+  "area": 69696.47,
+  "hash": "570fb7c75d61a770"
+ },
+ "sphere-400|Z|2": {
+  "outer": 1,
+  "holes": 0,
+  "points": 140,
+  "area": 100737.9,
+  "hash": "ed9d93a9bbcb9344"
+ },
+ "sphere-400|Z|3": {
+  "outer": 1,
+  "holes": 0,
+  "points": 153,
+  "area": 119348.87,
+  "hash": "e0939e55c0684ea0"
+ },
+ "sphere-400|Z|4": {
+  "outer": 1,
+  "holes": 0,
+  "points": 128,
+  "area": 125613.2,
+  "hash": "7cb67e9fb76d6331"
+ },
+ "sphere-400|Z|5": {
+  "outer": 1,
+  "holes": 0,
+  "points": 149,
+  "area": 119348.35,
+  "hash": "d63b93f70711331f"
+ },
+ "sphere-400|Z|6": {
+  "outer": 1,
+  "holes": 0,
+  "points": 136,
+  "area": 100736.1,
+  "hash": "bddcc289676d129f"
+ },
+ "sphere-400|Z|7": {
+  "outer": 1,
+  "holes": 0,
+  "points": 110,
+  "area": 69696.74,
+  "hash": "537c33b7bc787705"
+ },
+ "sphere-400|Z|8": {
+  "outer": 1,
+  "holes": 0,
+  "points": 68,
+  "area": 26244.03,
+  "hash": "aa1388dab9be525a"
+ },
+ "sphere-400|X|0": {
+  "outer": 1,
+  "holes": 0,
+  "points": 68,
+  "area": 26244.03,
+  "hash": "213914b88f02b520"
+ },
+ "sphere-400|X|1": {
+  "outer": 1,
+  "holes": 0,
+  "points": 110,
+  "area": 69696.47,
+  "hash": "c561bd7e425b5d04"
+ },
+ "sphere-400|X|2": {
+  "outer": 1,
+  "holes": 0,
+  "points": 140,
+  "area": 100737.8,
+  "hash": "ccdfceae38cc31a5"
+ },
+ "sphere-400|X|3": {
+  "outer": 1,
+  "holes": 0,
+  "points": 152,
+  "area": 119348.82,
+  "hash": "e2198da040e60c79"
+ },
+ "sphere-400|X|4": {
+  "outer": 1,
+  "holes": 0,
+  "points": 128,
+  "area": 125613.2,
+  "hash": "5f14500c4e90c743"
+ },
+ "sphere-400|X|5": {
+  "outer": 1,
+  "holes": 0,
+  "points": 148,
+  "area": 119348.19,
+  "hash": "b6ffd96387e59989"
+ },
+ "sphere-400|X|6": {
+  "outer": 1,
+  "holes": 0,
+  "points": 136,
+  "area": 100736.19,
+  "hash": "1f799eff4d69c10d"
+ },
+ "sphere-400|X|7": {
+  "outer": 1,
+  "holes": 0,
+  "points": 110,
+  "area": 69696.74,
+  "hash": "490c58d7055c4210"
+ },
+ "sphere-400|X|8": {
+  "outer": 1,
+  "holes": 0,
+  "points": 68,
+  "area": 26244.03,
+  "hash": "213914b88f02b520"
+ },
+ "sphere-400|Y|0": {
+  "outer": 1,
+  "holes": 0,
+  "points": 96,
+  "area": 26289.73,
+  "hash": "01ada7be69da3653"
+ },
+ "sphere-400|Y|1": {
+  "outer": 1,
+  "holes": 0,
+  "points": 96,
+  "area": 69728.7,
+  "hash": "93e348629f4f0462"
+ },
+ "sphere-400|Y|2": {
+  "outer": 1,
+  "holes": 0,
+  "points": 96,
+  "area": 100697.67,
+  "hash": "9c0f762de8704db6"
+ },
+ "sphere-400|Y|3": {
+  "outer": 1,
+  "holes": 0,
+  "points": 96,
+  "area": 119298.58,
+  "hash": "3810188b5dbe523b"
+ },
+ "sphere-400|Y|4": {
+  "outer": 1,
+  "holes": 0,
+  "points": 96,
+  "area": 125574.02,
+  "hash": "bc3c78e9aa65908b"
+ },
+ "sphere-400|Y|5": {
+  "outer": 1,
+  "holes": 0,
+  "points": 96,
+  "area": 119298.58,
+  "hash": "3810188b5dbe523b"
+ },
+ "sphere-400|Y|6": {
+  "outer": 1,
+  "holes": 0,
+  "points": 96,
+  "area": 100697.67,
+  "hash": "9c0f762de8704db6"
+ },
+ "sphere-400|Y|7": {
+  "outer": 1,
+  "holes": 0,
+  "points": 96,
+  "area": 69728.7,
+  "hash": "93e348629f4f0462"
+ },
+ "sphere-400|Y|8": {
+  "outer": 1,
+  "holes": 0,
+  "points": 96,
+  "area": 26289.73,
+  "hash": "01ada7be69da3653"
+ },
+ "sphere-400|R|0": {
+  "outer": 1,
+  "holes": 0,
+  "points": 96,
+  "area": 125574.02,
+  "hash": "bc3c78e9aa65908b"
+ },
+ "sphere-400|R|1": {
+  "outer": 1,
+  "holes": 0,
+  "points": 127,
+  "area": 125531.18,
+  "hash": "84e9aa7a4cb73744"
+ },
+ "sphere-400|R|2": {
+  "outer": 1,
+  "holes": 0,
+  "points": 166,
+  "area": 125556.02,
+  "hash": "979e67523ecb3938"
+ },
+ "sphere-400|R|3": {
+  "outer": 1,
+  "holes": 0,
+  "points": 128,
+  "area": 125613.27,
+  "hash": "e4818c217edbae0b"
+ },
+ "sphere-400|R|4": {
+  "outer": 1,
+  "holes": 0,
+  "points": 166,
+  "area": 125556.02,
+  "hash": "41165c2c31c00871"
+ },
+ "sphere-400|R|5": {
+  "outer": 1,
+  "holes": 0,
+  "points": 127,
+  "area": 125531.18,
+  "hash": "be53d0a986e1d54c"
+ },
+ "torus-400|Z|0": {
+  "outer": 1,
+  "holes": 1,
+  "points": 256,
+  "area": 43772.72,
+  "hash": "cee4da04d7a18e41"
+ },
+ "torus-400|Z|1": {
+  "outer": 1,
+  "holes": 1,
+  "points": 256,
+  "area": 71653.07,
+  "hash": "5136c2a7702d15f0"
+ },
+ "torus-400|Z|2": {
+  "outer": 1,
+  "holes": 1,
+  "points": 256,
+  "area": 86209.13,
+  "hash": "580913a8746dd5b1"
+ },
+ "torus-400|Z|3": {
+  "outer": 1,
+  "holes": 1,
+  "points": 256,
+  "area": 93907.56,
+  "hash": "7787680ec8539eb4"
+ },
+ "torus-400|Z|4": {
+  "outer": 1,
+  "holes": 1,
+  "points": 256,
+  "area": 96493,
+  "hash": "d1d93b570d683504"
+ },
+ "torus-400|Z|5": {
+  "outer": 1,
+  "holes": 1,
+  "points": 256,
+  "area": 93907.56,
+  "hash": "7787680ec8539eb4"
+ },
+ "torus-400|Z|6": {
+  "outer": 1,
+  "holes": 1,
+  "points": 256,
+  "area": 86209.13,
+  "hash": "580913a8746dd5b1"
+ },
+ "torus-400|Z|7": {
+  "outer": 1,
+  "holes": 1,
+  "points": 256,
+  "area": 71653.07,
+  "hash": "5136c2a7702d15f0"
+ },
+ "torus-400|Z|8": {
+  "outer": 1,
+  "holes": 1,
+  "points": 256,
+  "area": 43772.66,
+  "hash": "ac87a95b372a402c"
+ },
+ "torus-400|X|0": {
+  "outer": 1,
+  "holes": 0,
+  "points": 64,
+  "area": 12497.37,
+  "hash": "c436d8c2bac46268"
+ },
+ "torus-400|X|1": {
+  "outer": 1,
+  "holes": 0,
+  "points": 76,
+  "area": 27262.78,
+  "hash": "2d17564efae08ef3"
+ },
+ "torus-400|X|2": {
+  "outer": 2,
+  "holes": 0,
+  "points": 120,
+  "area": 22394.06,
+  "hash": "52f545d24e9ab8d7"
+ },
+ "torus-400|X|3": {
+  "outer": 2,
+  "holes": 0,
+  "points": 96,
+  "area": 17756.2,
+  "hash": "ce06f5944dc8acfb"
+ },
+ "torus-400|X|4": {
+  "outer": 2,
+  "holes": 0,
+  "points": 96,
+  "area": 16844.89,
+  "hash": "94420989b33e8864"
+ },
+ "torus-400|X|5": {
+  "outer": 2,
+  "holes": 0,
+  "points": 96,
+  "area": 17756.03,
+  "hash": "8ef0edc35103bb94"
+ },
+ "torus-400|X|6": {
+  "outer": 2,
+  "holes": 0,
+  "points": 118,
+  "area": 22394.05,
+  "hash": "cefb108fe01ff7ce"
+ },
+ "torus-400|X|7": {
+  "outer": 1,
+  "holes": 0,
+  "points": 78,
+  "area": 27263.26,
+  "hash": "6bd2257a45913ae0"
+ },
+ "torus-400|X|8": {
+  "outer": 1,
+  "holes": 0,
+  "points": 64,
+  "area": 12497.37,
+  "hash": "a91808970e468837"
+ },
+ "torus-400|Y|0": {
+  "outer": 1,
+  "holes": 0,
+  "points": 64,
+  "area": 12497.37,
+  "hash": "a91808970e468837"
+ },
+ "torus-400|Y|1": {
+  "outer": 1,
+  "holes": 0,
+  "points": 78,
+  "area": 27263.26,
+  "hash": "6bd2257a45913ae0"
+ },
+ "torus-400|Y|2": {
+  "outer": 2,
+  "holes": 0,
+  "points": 118,
+  "area": 22394.05,
+  "hash": "f82c91cc133777e2"
+ },
+ "torus-400|Y|3": {
+  "outer": 2,
+  "holes": 0,
+  "points": 96,
+  "area": 17756.03,
+  "hash": "854d10c1ce23fb4c"
+ },
+ "torus-400|Y|4": {
+  "outer": 2,
+  "holes": 0,
+  "points": 96,
+  "area": 16844.87,
+  "hash": "3e5fcd26bab94c78"
+ },
+ "torus-400|Y|5": {
+  "outer": 2,
+  "holes": 0,
+  "points": 96,
+  "area": 17756.2,
+  "hash": "ce06f5944dc8acfb"
+ },
+ "torus-400|Y|6": {
+  "outer": 2,
+  "holes": 0,
+  "points": 120,
+  "area": 22394.06,
+  "hash": "52f545d24e9ab8d7"
+ },
+ "torus-400|Y|7": {
+  "outer": 1,
+  "holes": 0,
+  "points": 76,
+  "area": 27262.78,
+  "hash": "2d17564efae08ef3"
+ },
+ "torus-400|Y|8": {
+  "outer": 1,
+  "holes": 0,
+  "points": 64,
+  "area": 12497.37,
+  "hash": "c436d8c2bac46268"
+ },
+ "torus-400|R|0": {
+  "outer": 2,
+  "holes": 0,
+  "points": 96,
+  "area": 16844.87,
+  "hash": "3e5fcd26bab94c78"
+ },
+ "torus-400|R|1": {
+  "outer": 2,
+  "holes": 0,
+  "points": 96,
+  "area": 16840.32,
+  "hash": "e10017608f72a9b7"
+ },
+ "torus-400|R|2": {
+  "outer": 2,
+  "holes": 0,
+  "points": 96,
+  "area": 16840.32,
+  "hash": "e10017608f72a9b7"
+ },
+ "torus-400|R|3": {
+  "outer": 2,
+  "holes": 0,
+  "points": 96,
+  "area": 16844.87,
+  "hash": "6c7bf0b5a035db9e"
+ },
+ "torus-400|R|4": {
+  "outer": 2,
+  "holes": 0,
+  "points": 96,
+  "area": 16840.32,
+  "hash": "e10017608f72a9b7"
+ },
+ "torus-400|R|5": {
+  "outer": 2,
+  "holes": 0,
+  "points": 96,
+  "area": 16840.32,
+  "hash": "e10017608f72a9b7"
+ },
+ "torusknot-500|Z|0": {
+  "outer": 3,
+  "holes": 0,
+  "points": 213,
+  "area": 23630.26,
+  "hash": "4cd6e4834ba31268"
+ },
+ "torusknot-500|Z|1": {
+  "outer": 3,
+  "holes": 0,
+  "points": 462,
+  "area": 60664.97,
+  "hash": "bfdc95f0bf15e461"
+ },
+ "torusknot-500|Z|2": {
+  "outer": 3,
+  "holes": 0,
+  "points": 555,
+  "area": 81530.57,
+  "hash": "b1b72167ebf65a10"
+ },
+ "torusknot-500|Z|3": {
+  "outer": 6,
+  "holes": 0,
+  "points": 630,
+  "area": 71575.61,
+  "hash": "4f418c431a09ffb9"
+ },
+ "torusknot-500|Z|4": {
+  "outer": 6,
+  "holes": 0,
+  "points": 458,
+  "area": 63603.73,
+  "hash": "c46166e99d890d38"
+ },
+ "torusknot-500|Z|5": {
+  "outer": 6,
+  "holes": 0,
+  "points": 614,
+  "area": 71576.62,
+  "hash": "92deae4f0beef8d3"
+ },
+ "torusknot-500|Z|6": {
+  "outer": 3,
+  "holes": 0,
+  "points": 563,
+  "area": 81530.14,
+  "hash": "4b99057664688d0d"
+ },
+ "torusknot-500|Z|7": {
+  "outer": 3,
+  "holes": 0,
+  "points": 445,
+  "area": 60663.19,
+  "hash": "95d1d9e698e908c2"
+ },
+ "torusknot-500|Z|8": {
+  "outer": 3,
+  "holes": 0,
+  "points": 208,
+  "area": 23629.11,
+  "hash": "06a88fb87081a5a3"
+ },
+ "torusknot-500|X|0": {
+  "outer": 2,
+  "holes": 0,
+  "points": 139,
+  "area": 25324.9,
+  "hash": "2ead25c84c06eabf"
+ },
+ "torusknot-500|X|1": {
+  "outer": 2,
+  "holes": 0,
+  "points": 286,
+  "area": 43045.8,
+  "hash": "68451e9b12b9b07f"
+ },
+ "torusknot-500|X|2": {
+  "outer": 4,
+  "holes": 0,
+  "points": 275,
+  "area": 29773.76,
+  "hash": "b3a52ea83b64750a"
+ },
+ "torusknot-500|X|3": {
+  "outer": 4,
+  "holes": 0,
+  "points": 276,
+  "area": 35711.73,
+  "hash": "00f249596280e060"
+ },
+ "torusknot-500|X|4": {
+  "outer": 4,
+  "holes": 0,
+  "points": 263,
+  "area": 30507.19,
+  "hash": "c7d7cd2f92c85f63"
+ },
+ "torusknot-500|X|5": {
+  "outer": 3,
+  "holes": 0,
+  "points": 324,
+  "area": 48832.62,
+  "hash": "91e3bb9e4a26690c"
+ },
+ "torusknot-500|X|6": {
+  "outer": 2,
+  "holes": 0,
+  "points": 96,
+  "area": 13053.13,
+  "hash": "5304722f842effaa"
+ },
+ "torusknot-500|X|7": {
+  "outer": 1,
+  "holes": 0,
+  "points": 129,
+  "area": 21934.76,
+  "hash": "ca706035d7d54694"
+ },
+ "torusknot-500|X|8": {
+  "outer": 1,
+  "holes": 0,
+  "points": 83,
+  "area": 13079.12,
+  "hash": "3ec20df27d3e2182"
+ },
+ "torusknot-500|Y|0": {
+  "outer": 1,
+  "holes": 0,
+  "points": 79,
+  "area": 13429.56,
+  "hash": "bca3c0ea647a86f9"
+ },
+ "torusknot-500|Y|1": {
+  "outer": 2,
+  "holes": 0,
+  "points": 181,
+  "area": 23405.87,
+  "hash": "714068bcb0bcfbd7"
+ },
+ "torusknot-500|Y|2": {
+  "outer": 3,
+  "holes": 0,
+  "points": 242,
+  "area": 34963.88,
+  "hash": "256d5e5286893117"
+ },
+ "torusknot-500|Y|3": {
+  "outer": 4,
+  "holes": 0,
+  "points": 316,
+  "area": 37690.6,
+  "hash": "b39b96223a235e07"
+ },
+ "torusknot-500|Y|4": {
+  "outer": 4,
+  "holes": 0,
+  "points": 241,
+  "area": 32463.3,
+  "hash": "97f5bf978936ad2c"
+ },
+ "torusknot-500|Y|5": {
+  "outer": 4,
+  "holes": 0,
+  "points": 311,
+  "area": 37690.78,
+  "hash": "d21c7dea82ed0c75"
+ },
+ "torusknot-500|Y|6": {
+  "outer": 3,
+  "holes": 0,
+  "points": 242,
+  "area": 34965.55,
+  "hash": "45b40b21ccdcf4eb"
+ },
+ "torusknot-500|Y|7": {
+  "outer": 2,
+  "holes": 0,
+  "points": 176,
+  "area": 23408.99,
+  "hash": "1d2266b3238bf836"
+ },
+ "torusknot-500|Y|8": {
+  "outer": 1,
+  "holes": 0,
+  "points": 82,
+  "area": 13433.51,
+  "hash": "119bcf9f1fc6a914"
+ },
+ "torusknot-500|R|0": {
+  "outer": 4,
+  "holes": 0,
+  "points": 241,
+  "area": 32463.3,
+  "hash": "97f5bf978936ad2c"
+ },
+ "torusknot-500|R|1": {
+  "outer": 4,
+  "holes": 0,
+  "points": 273,
+  "area": 34840.44,
+  "hash": "7d778fe04fbd6290"
+ },
+ "torusknot-500|R|2": {
+  "outer": 4,
+  "holes": 0,
+  "points": 276,
+  "area": 34810.29,
+  "hash": "096dc27a15fa8791"
+ },
+ "torusknot-500|R|3": {
+  "outer": 4,
+  "holes": 0,
+  "points": 263,
+  "area": 30507.19,
+  "hash": "c7d7cd2f92c85f63"
+ },
+ "torusknot-500|R|4": {
+  "outer": 4,
+  "holes": 0,
+  "points": 274,
+  "area": 34809.43,
+  "hash": "ac507a8769f6ed1b"
+ },
+ "torusknot-500|R|5": {
+  "outer": 4,
+  "holes": 0,
+  "points": 272,
+  "area": 34839.63,
+  "hash": "1498d7f659c4f8da"
+ },
+ "dirty-torusknot-500|Z|0": {
+  "outer": 4,
+  "holes": 0,
+  "points": 189,
+  "area": 19631.69,
+  "hash": "c3ab749555c55411"
+ },
+ "dirty-torusknot-500|Z|1": {
+  "outer": 6,
+  "holes": 0,
+  "points": 353,
+  "area": 58255.65,
+  "hash": "2cc2dde5f3795e48"
+ },
+ "dirty-torusknot-500|Z|2": {
+  "outer": 3,
+  "holes": 0,
+  "points": 490,
+  "area": 81526,
+  "hash": "97d1c1eb093e83b3"
+ },
+ "dirty-torusknot-500|Z|3": {
+  "outer": 7,
+  "holes": 2,
+  "points": 527,
+  "area": 71186.07,
+  "hash": "587f18b29f093b54"
+ },
+ "dirty-torusknot-500|Z|4": {
+  "outer": 9,
+  "holes": 0,
+  "points": 403,
+  "area": 60729.88,
+  "hash": "2ec6e848839e2ec0"
+ },
+ "dirty-torusknot-500|Z|5": {
+  "outer": 10,
+  "holes": 0,
+  "points": 517,
+  "area": 68297.09,
+  "hash": "127890401f1380cd"
+ },
+ "dirty-torusknot-500|Z|6": {
+  "outer": 7,
+  "holes": 0,
+  "points": 498,
+  "area": 77226.39,
+  "hash": "cbfc3ea928cf9c12"
+ },
+ "dirty-torusknot-500|Z|7": {
+  "outer": 6,
+  "holes": 0,
+  "points": 359,
+  "area": 51167.97,
+  "hash": "9ed33e890ced9b79"
+ },
+ "dirty-torusknot-500|Z|8": {
+  "outer": 4,
+  "holes": 0,
+  "points": 207,
+  "area": 23315.88,
+  "hash": "d496d502478a1d3d"
+ },
+ "dirty-torusknot-500|X|0": {
+  "outer": 2,
+  "holes": 0,
+  "points": 124,
+  "area": 25201.42,
+  "hash": "cb76072f6deb08ae"
+ },
+ "dirty-torusknot-500|X|1": {
+  "outer": 4,
+  "holes": 0,
+  "points": 240,
+  "area": 41932.18,
+  "hash": "4ca9c2f5edf5e753"
+ },
+ "dirty-torusknot-500|X|2": {
+  "outer": 6,
+  "holes": 0,
+  "points": 243,
+  "area": 28297.29,
+  "hash": "a80c2b5d236aec94"
+ },
+ "dirty-torusknot-500|X|3": {
+  "outer": 6,
+  "holes": 0,
+  "points": 263,
+  "area": 35273.96,
+  "hash": "1eb505bcb1193fd9"
+ },
+ "dirty-torusknot-500|X|4": {
+  "outer": 5,
+  "holes": 0,
+  "points": 252,
+  "area": 30092.05,
+  "hash": "ad8f864e04033886"
+ },
+ "dirty-torusknot-500|X|5": {
+  "outer": 4,
+  "holes": 0,
+  "points": 288,
+  "area": 48501.5,
+  "hash": "6f84294430795cc5"
+ },
+ "dirty-torusknot-500|X|6": {
+  "outer": 3,
+  "holes": 0,
+  "points": 84,
+  "area": 12958.57,
+  "hash": "72ba8c3b4a1becb9"
+ },
+ "dirty-torusknot-500|X|7": {
+  "outer": 1,
+  "holes": 1,
+  "points": 108,
+  "area": 22211.14,
+  "hash": "52031f36d38aede8"
+ },
+ "dirty-torusknot-500|X|8": {
+  "outer": 1,
+  "holes": 0,
+  "points": 60,
+  "area": 13005.5,
+  "hash": "13bb458bf81b6f4b"
+ },
+ "dirty-torusknot-500|Y|0": {
+  "outer": 2,
+  "holes": 0,
+  "points": 63,
+  "area": 13143.65,
+  "hash": "64cce157bc0b43b5"
+ },
+ "dirty-torusknot-500|Y|1": {
+  "outer": 4,
+  "holes": 0,
+  "points": 160,
+  "area": 22160.05,
+  "hash": "73d0036c37b406bf"
+ },
+ "dirty-torusknot-500|Y|2": {
+  "outer": 3,
+  "holes": 0,
+  "points": 207,
+  "area": 34842.61,
+  "hash": "236978407f7cc520"
+ },
+ "dirty-torusknot-500|Y|3": {
+  "outer": 5,
+  "holes": 0,
+  "points": 300,
+  "area": 32718.67,
+  "hash": "7600e57897e8f877"
+ },
+ "dirty-torusknot-500|Y|4": {
+  "outer": 5,
+  "holes": 0,
+  "points": 229,
+  "area": 32189.14,
+  "hash": "db4f9dac714ce091"
+ },
+ "dirty-torusknot-500|Y|5": {
+  "outer": 6,
+  "holes": 0,
+  "points": 289,
+  "area": 36773.48,
+  "hash": "ef0cfb8299964177"
+ },
+ "dirty-torusknot-500|Y|6": {
+  "outer": 3,
+  "holes": 0,
+  "points": 209,
+  "area": 34846.64,
+  "hash": "1dd54a1ba55ba502"
+ },
+ "dirty-torusknot-500|Y|7": {
+  "outer": 5,
+  "holes": 0,
+  "points": 150,
+  "area": 17399.19,
+  "hash": "f905682133fe15ec"
+ },
+ "dirty-torusknot-500|Y|8": {
+  "outer": 1,
+  "holes": 0,
+  "points": 59,
+  "area": 13363.64,
+  "hash": "8de3f37dac1cd815"
+ },
+ "dirty-torusknot-500|R|0": {
+  "outer": 5,
+  "holes": 0,
+  "points": 229,
+  "area": 32189.3,
+  "hash": "299bc05abc94bc90"
+ },
+ "dirty-torusknot-500|R|1": {
+  "outer": 6,
+  "holes": 0,
+  "points": 268,
+  "area": 30356.69,
+  "hash": "61e9a8e17401d8f7"
+ },
+ "dirty-torusknot-500|R|2": {
+  "outer": 5,
+  "holes": 0,
+  "points": 292,
+  "area": 34107.74,
+  "hash": "a63d1b5e9c4e373d"
+ },
+ "dirty-torusknot-500|R|3": {
+  "outer": 5,
+  "holes": 0,
+  "points": 252,
+  "area": 30092.08,
+  "hash": "08a465b189896c23"
+ },
+ "dirty-torusknot-500|R|4": {
+  "outer": 5,
+  "holes": 0,
+  "points": 274,
+  "area": 30666.5,
+  "hash": "b7d9ac228dca7404"
+ },
+ "dirty-torusknot-500|R|5": {
+  "outer": 4,
+  "holes": 0,
+  "points": 267,
+  "area": 34693.53,
+  "hash": "cc969e3bd49fac18"
+ },
+ "box-1000|Z|0": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 600000,
+  "hash": "d726e559e627f630"
+ },
+ "box-1000|Z|1": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 600000,
+  "hash": "d726e559e627f630"
+ },
+ "box-1000|Z|2": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 600000,
+  "hash": "d726e559e627f630"
+ },
+ "box-1000|Z|3": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 600000,
+  "hash": "d726e559e627f630"
+ },
+ "box-1000|Z|4": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 600000,
+  "hash": "d726e559e627f630"
+ },
+ "box-1000|Z|5": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 600000,
+  "hash": "d726e559e627f630"
+ },
+ "box-1000|Z|6": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 600000,
+  "hash": "d726e559e627f630"
+ },
+ "box-1000|Z|7": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 600000,
+  "hash": "d726e559e627f630"
+ },
+ "box-1000|Z|8": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 600000,
+  "hash": "d726e559e627f630"
+ },
+ "box-1000|X|0": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 480000,
+  "hash": "369624808976a9af"
+ },
+ "box-1000|X|1": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 480000,
+  "hash": "369624808976a9af"
+ },
+ "box-1000|X|2": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 480000,
+  "hash": "369624808976a9af"
+ },
+ "box-1000|X|3": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 480000,
+  "hash": "369624808976a9af"
+ },
+ "box-1000|X|4": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 480000,
+  "hash": "369624808976a9af"
+ },
+ "box-1000|X|5": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 480000,
+  "hash": "369624808976a9af"
+ },
+ "box-1000|X|6": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 480000,
+  "hash": "369624808976a9af"
+ },
+ "box-1000|X|7": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 480000,
+  "hash": "369624808976a9af"
+ },
+ "box-1000|X|8": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 480000,
+  "hash": "369624808976a9af"
+ },
+ "box-1000|Y|0": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 800000,
+  "hash": "dd1d7f736b68e90a"
+ },
+ "box-1000|Y|1": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 800000,
+  "hash": "dd1d7f736b68e90a"
+ },
+ "box-1000|Y|2": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 800000,
+  "hash": "dd1d7f736b68e90a"
+ },
+ "box-1000|Y|3": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 800000,
+  "hash": "dd1d7f736b68e90a"
+ },
+ "box-1000|Y|4": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 800000,
+  "hash": "dd1d7f736b68e90a"
+ },
+ "box-1000|Y|5": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 800000,
+  "hash": "dd1d7f736b68e90a"
+ },
+ "box-1000|Y|6": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 800000,
+  "hash": "dd1d7f736b68e90a"
+ },
+ "box-1000|Y|7": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 800000,
+  "hash": "dd1d7f736b68e90a"
+ },
+ "box-1000|Y|8": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 800000,
+  "hash": "dd1d7f736b68e90a"
+ },
+ "box-1000|R|0": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 800000,
+  "hash": "dd1d7f736b68e90a"
+ },
+ "box-1000|R|1": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 923760,
+  "hash": "d0539242f54cc752"
+ },
+ "box-1000|R|2": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 554256,
+  "hash": "dda9847b6dba119c"
+ },
+ "box-1000|R|3": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 480000,
+  "hash": "369624808976a9af"
+ },
+ "box-1000|R|4": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 554256,
+  "hash": "dda9847b6dba119c"
+ },
+ "box-1000|R|5": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 923760,
+  "hash": "d0539242f54cc752"
+ },
+ "vase-180|Z|0": {
+  "outer": 1,
+  "holes": 1,
+  "points": 128,
+  "area": 1490.65,
+  "hash": "9138f34380e9ce52"
+ },
+ "vase-180|Z|1": {
+  "outer": 1,
+  "holes": 1,
+  "points": 128,
+  "area": 1584.6,
+  "hash": "c2a40d57a8362b6f"
+ },
+ "vase-180|Z|2": {
+  "outer": 1,
+  "holes": 1,
+  "points": 128,
+  "area": 1528.14,
+  "hash": "8d2c98c3d0cf4d43"
+ },
+ "vase-180|Z|3": {
+  "outer": 1,
+  "holes": 1,
+  "points": 128,
+  "area": 1422.73,
+  "hash": "ecf688b21433a388"
+ },
+ "vase-180|Z|4": {
+  "outer": 1,
+  "holes": 1,
+  "points": 128,
+  "area": 1317.37,
+  "hash": "1328ddfadd8cd97c"
+ },
+ "vase-180|Z|5": {
+  "outer": 1,
+  "holes": 1,
+  "points": 128,
+  "area": 1498,
+  "hash": "2f57bfc68ce7f4e5"
+ },
+ "vase-180|Z|6": {
+  "outer": 1,
+  "holes": 1,
+  "points": 128,
+  "area": 1678.6,
+  "hash": "7e9929332438f22a"
+ },
+ "vase-180|Z|7": {
+  "outer": 1,
+  "holes": 1,
+  "points": 128,
+  "area": 1693.75,
+  "hash": "7deb7fd8d3490f12"
+ },
+ "vase-180|Z|8": {
+  "outer": 1,
+  "holes": 1,
+  "points": 128,
+  "area": 1543.2,
+  "hash": "9b31fb862d1d46ff"
+ },
+ "vase-180|X|0": {
+  "outer": 2,
+  "holes": 0,
+  "points": 28,
+  "area": 1567.1,
+  "hash": "a093635efec96da8"
+ },
+ "vase-180|X|1": {
+  "outer": 1,
+  "holes": 1,
+  "points": 88,
+  "area": 4228.51,
+  "hash": "651b1d24d5778412"
+ },
+ "vase-180|X|2": {
+  "outer": 2,
+  "holes": 0,
+  "points": 58,
+  "area": 2759.04,
+  "hash": "25ab88a419e47f03"
+ },
+ "vase-180|X|3": {
+  "outer": 2,
+  "holes": 0,
+  "points": 28,
+  "area": 2311.71,
+  "hash": "75b1a42d5ddc12f9"
+ },
+ "vase-180|X|4": {
+  "outer": 2,
+  "holes": 0,
+  "points": 20,
+  "area": 2213.99,
+  "hash": "b956688a828c57ef"
+ },
+ "vase-180|X|5": {
+  "outer": 2,
+  "holes": 0,
+  "points": 28,
+  "area": 2311.71,
+  "hash": "558a655aceb17aa0"
+ },
+ "vase-180|X|6": {
+  "outer": 2,
+  "holes": 0,
+  "points": 58,
+  "area": 2759.04,
+  "hash": "9d0f608b4b6a8da2"
+ },
+ "vase-180|X|7": {
+  "outer": 1,
+  "holes": 1,
+  "points": 88,
+  "area": 4228.47,
+  "hash": "150438995fda1021"
+ },
+ "vase-180|X|8": {
+  "outer": 2,
+  "holes": 0,
+  "points": 28,
+  "area": 1567.04,
+  "hash": "a0136221332ca1b4"
+ },
+ "vase-180|Y|0": {
+  "outer": 2,
+  "holes": 0,
+  "points": 28,
+  "area": 1567.04,
+  "hash": "a0136221332ca1b4"
+ },
+ "vase-180|Y|1": {
+  "outer": 1,
+  "holes": 1,
+  "points": 88,
+  "area": 4228.47,
+  "hash": "150438995fda1021"
+ },
+ "vase-180|Y|2": {
+  "outer": 2,
+  "holes": 0,
+  "points": 58,
+  "area": 2759.04,
+  "hash": "c8087335ff4c27c8"
+ },
+ "vase-180|Y|3": {
+  "outer": 2,
+  "holes": 0,
+  "points": 28,
+  "area": 2311.71,
+  "hash": "9c8b5ea5360be08f"
+ },
+ "vase-180|Y|4": {
+  "outer": 2,
+  "holes": 0,
+  "points": 20,
+  "area": 2213.96,
+  "hash": "627140804ae19118"
+ },
+ "vase-180|Y|5": {
+  "outer": 2,
+  "holes": 0,
+  "points": 28,
+  "area": 2311.71,
+  "hash": "75b1a42d5ddc12f9"
+ },
+ "vase-180|Y|6": {
+  "outer": 2,
+  "holes": 0,
+  "points": 58,
+  "area": 2759.04,
+  "hash": "25ab88a419e47f03"
+ },
+ "vase-180|Y|7": {
+  "outer": 1,
+  "holes": 1,
+  "points": 88,
+  "area": 4228.51,
+  "hash": "651b1d24d5778412"
+ },
+ "vase-180|Y|8": {
+  "outer": 2,
+  "holes": 0,
+  "points": 28,
+  "area": 1567.1,
+  "hash": "a093635efec96da8"
+ },
+ "vase-180|R|0": {
+  "outer": 2,
+  "holes": 0,
+  "points": 20,
+  "area": 2213.96,
+  "hash": "627140804ae19118"
+ },
+ "vase-180|R|1": {
+  "outer": 2,
+  "holes": 0,
+  "points": 20,
+  "area": 2211.59,
+  "hash": "90226f38c0ce3494"
+ },
+ "vase-180|R|2": {
+  "outer": 2,
+  "holes": 0,
+  "points": 20,
+  "area": 2211.59,
+  "hash": "90226f38c0ce3494"
+ },
+ "vase-180|R|3": {
+  "outer": 2,
+  "holes": 0,
+  "points": 20,
+  "area": 2213.96,
+  "hash": "cdecd0aba1caa51e"
+ },
+ "vase-180|R|4": {
+  "outer": 2,
+  "holes": 0,
+  "points": 20,
+  "area": 2211.59,
+  "hash": "685231d8e564fb90"
+ },
+ "vase-180|R|5": {
+  "outer": 2,
+  "holes": 0,
+  "points": 20,
+  "area": 2211.59,
+  "hash": "685231d8e564fb90"
+ },
+ "two-blocks-220|Z|0": {
+  "outer": 2,
+  "holes": 0,
+  "points": 8,
+  "area": 9600,
+  "hash": "67f88b0d7994a25b"
+ },
+ "two-blocks-220|Z|1": {
+  "outer": 2,
+  "holes": 0,
+  "points": 8,
+  "area": 9600,
+  "hash": "67f88b0d7994a25b"
+ },
+ "two-blocks-220|Z|2": {
+  "outer": 2,
+  "holes": 0,
+  "points": 8,
+  "area": 9600,
+  "hash": "67f88b0d7994a25b"
+ },
+ "two-blocks-220|Z|3": {
+  "outer": 2,
+  "holes": 0,
+  "points": 8,
+  "area": 9600,
+  "hash": "67f88b0d7994a25b"
+ },
+ "two-blocks-220|Z|4": {
+  "outer": 2,
+  "holes": 0,
+  "points": 8,
+  "area": 9600,
+  "hash": "67f88b0d7994a25b"
+ },
+ "two-blocks-220|Z|5": {
+  "outer": 2,
+  "holes": 0,
+  "points": 8,
+  "area": 9600,
+  "hash": "67f88b0d7994a25b"
+ },
+ "two-blocks-220|Z|6": {
+  "outer": 2,
+  "holes": 0,
+  "points": 8,
+  "area": 9600,
+  "hash": "67f88b0d7994a25b"
+ },
+ "two-blocks-220|Z|7": {
+  "outer": 2,
+  "holes": 0,
+  "points": 8,
+  "area": 9600,
+  "hash": "67f88b0d7994a25b"
+ },
+ "two-blocks-220|Z|8": {
+  "outer": 2,
+  "holes": 0,
+  "points": 8,
+  "area": 9600,
+  "hash": "67f88b0d7994a25b"
+ },
+ "two-blocks-220|X|0": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 3000,
+  "hash": "9db0b414209696ab"
+ },
+ "two-blocks-220|X|1": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 3000,
+  "hash": "9db0b414209696ab"
+ },
+ "two-blocks-220|X|2": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 3000,
+  "hash": "9db0b414209696ab"
+ },
+ "two-blocks-220|X|3": {
+  "outer": 0,
+  "holes": 0,
+  "points": 0,
+  "area": 0,
+  "hash": "643d5437104296e2"
+ },
+ "two-blocks-220|X|4": {
+  "outer": 0,
+  "holes": 0,
+  "points": 0,
+  "area": 0,
+  "hash": "643d5437104296e2"
+ },
+ "two-blocks-220|X|5": {
+  "outer": 0,
+  "holes": 0,
+  "points": 0,
+  "area": 0,
+  "hash": "643d5437104296e2"
+ },
+ "two-blocks-220|X|6": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 3000,
+  "hash": "9db0b414209696ab"
+ },
+ "two-blocks-220|X|7": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 3000,
+  "hash": "9db0b414209696ab"
+ },
+ "two-blocks-220|X|8": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 3000,
+  "hash": "9db0b414209696ab"
+ },
+ "two-blocks-220|Y|0": {
+  "outer": 2,
+  "holes": 0,
+  "points": 8,
+  "area": 8000,
+  "hash": "b7b97aafddd15209"
+ },
+ "two-blocks-220|Y|1": {
+  "outer": 2,
+  "holes": 0,
+  "points": 8,
+  "area": 8000,
+  "hash": "b7b97aafddd15209"
+ },
+ "two-blocks-220|Y|2": {
+  "outer": 2,
+  "holes": 0,
+  "points": 8,
+  "area": 8000,
+  "hash": "b7b97aafddd15209"
+ },
+ "two-blocks-220|Y|3": {
+  "outer": 2,
+  "holes": 0,
+  "points": 8,
+  "area": 8000,
+  "hash": "b7b97aafddd15209"
+ },
+ "two-blocks-220|Y|4": {
+  "outer": 2,
+  "holes": 0,
+  "points": 8,
+  "area": 8000,
+  "hash": "b7b97aafddd15209"
+ },
+ "two-blocks-220|Y|5": {
+  "outer": 2,
+  "holes": 0,
+  "points": 8,
+  "area": 8000,
+  "hash": "b7b97aafddd15209"
+ },
+ "two-blocks-220|Y|6": {
+  "outer": 2,
+  "holes": 0,
+  "points": 8,
+  "area": 8000,
+  "hash": "b7b97aafddd15209"
+ },
+ "two-blocks-220|Y|7": {
+  "outer": 2,
+  "holes": 0,
+  "points": 8,
+  "area": 8000,
+  "hash": "b7b97aafddd15209"
+ },
+ "two-blocks-220|Y|8": {
+  "outer": 2,
+  "holes": 0,
+  "points": 8,
+  "area": 8000,
+  "hash": "b7b97aafddd15209"
+ },
+ "two-blocks-220|R|0": {
+  "outer": 2,
+  "holes": 0,
+  "points": 8,
+  "area": 8000,
+  "hash": "b7b97aafddd15209"
+ },
+ "two-blocks-220|R|1": {
+  "outer": 2,
+  "holes": 0,
+  "points": 8,
+  "area": 2535.9,
+  "hash": "20482b2673b3986c"
+ },
+ "two-blocks-220|R|2": {
+  "outer": 0,
+  "holes": 0,
+  "points": 0,
+  "area": 0,
+  "hash": "643d5437104296e2"
+ },
+ "two-blocks-220|R|3": {
+  "outer": 0,
+  "holes": 0,
+  "points": 0,
+  "area": 0,
+  "hash": "643d5437104296e2"
+ },
+ "two-blocks-220|R|4": {
+  "outer": 0,
+  "holes": 0,
+  "points": 0,
+  "area": 0,
+  "hash": "643d5437104296e2"
+ },
+ "two-blocks-220|R|5": {
+  "outer": 2,
+  "holes": 0,
+  "points": 8,
+  "area": 2535.9,
+  "hash": "9ebe6b2043259535"
+ },
+ "plate-25-holes|Z|0": {
+  "outer": 1,
+  "holes": 3,
+  "points": 37,
+  "area": 372.77,
+  "hash": "d0c18185d7268232"
+ },
+ "plate-25-holes|Z|1": {
+  "outer": 1,
+  "holes": 3,
+  "points": 31,
+  "area": 372.87,
+  "hash": "5aeb15f26ca1191f"
+ },
+ "plate-25-holes|Z|2": {
+  "outer": 1,
+  "holes": 3,
+  "points": 28,
+  "area": 372.88,
+  "hash": "4046f8c8826b99c2"
+ },
+ "plate-25-holes|Z|3": {
+  "outer": 1,
+  "holes": 3,
+  "points": 25,
+  "area": 372.98,
+  "hash": "c37c5f65634f914d"
+ },
+ "plate-25-holes|Z|4": {
+  "outer": 1,
+  "holes": 3,
+  "points": 28,
+  "area": 372.92,
+  "hash": "84cddcdade5e94e7"
+ },
+ "plate-25-holes|Z|5": {
+  "outer": 1,
+  "holes": 3,
+  "points": 25,
+  "area": 373.01,
+  "hash": "15179625abaa1d60"
+ },
+ "plate-25-holes|Z|6": {
+  "outer": 1,
+  "holes": 3,
+  "points": 28,
+  "area": 372.91,
+  "hash": "fb554b8b59b7b420"
+ },
+ "plate-25-holes|Z|7": {
+  "outer": 1,
+  "holes": 3,
+  "points": 28,
+  "area": 372.89,
+  "hash": "52de88387700891d"
+ },
+ "plate-25-holes|Z|8": {
+  "outer": 1,
+  "holes": 3,
+  "points": 37,
+  "area": 372.78,
+  "hash": "3bc1c5acfaf596ab"
+ },
+ "plate-25-holes|X|0": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 180,
+  "hash": "72f484a236978949"
+ },
+ "plate-25-holes|X|1": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 180,
+  "hash": "72f484a236978949"
+ },
+ "plate-25-holes|X|2": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 180,
+  "hash": "72f484a236978949"
+ },
+ "plate-25-holes|X|3": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 180,
+  "hash": "72f484a236978949"
+ },
+ "plate-25-holes|X|4": {
+  "outer": 2,
+  "holes": 0,
+  "points": 8,
+  "area": 168,
+  "hash": "f549390b52826d58"
+ },
+ "plate-25-holes|X|5": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 180,
+  "hash": "72f484a236978949"
+ },
+ "plate-25-holes|X|6": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 180,
+  "hash": "72f484a236978949"
+ },
+ "plate-25-holes|X|7": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 180,
+  "hash": "72f484a236978949"
+ },
+ "plate-25-holes|X|8": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 180,
+  "hash": "72f484a236978949"
+ },
+ "plate-25-holes|Y|0": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 300,
+  "hash": "66c5512e298ec6ca"
+ },
+ "plate-25-holes|Y|1": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 300,
+  "hash": "66c5512e298ec6ca"
+ },
+ "plate-25-holes|Y|2": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 300,
+  "hash": "66c5512e298ec6ca"
+ },
+ "plate-25-holes|Y|3": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 300,
+  "hash": "66c5512e298ec6ca"
+ },
+ "plate-25-holes|Y|4": {
+  "outer": 4,
+  "holes": 0,
+  "points": 16,
+  "area": 263.92,
+  "hash": "6dd9760d20c57368"
+ },
+ "plate-25-holes|Y|5": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 300,
+  "hash": "66c5512e298ec6ca"
+ },
+ "plate-25-holes|Y|6": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 300,
+  "hash": "66c5512e298ec6ca"
+ },
+ "plate-25-holes|Y|7": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 300,
+  "hash": "66c5512e298ec6ca"
+ },
+ "plate-25-holes|Y|8": {
+  "outer": 1,
+  "holes": 0,
+  "points": 4,
+  "area": 300,
+  "hash": "66c5512e298ec6ca"
+ },
+ "plate-25-holes|R|0": {
+  "outer": 4,
+  "holes": 0,
+  "points": 16,
+  "area": 263.92,
+  "hash": "6dd9760d20c57368"
+ },
+ "plate-25-holes|R|1": {
+  "outer": 2,
+  "holes": 0,
+  "points": 8,
+  "area": 334.46,
+  "hash": "f6e7b4a82619889d"
+ },
+ "plate-25-holes|R|2": {
+  "outer": 2,
+  "holes": 0,
+  "points": 8,
+  "area": 195.89,
+  "hash": "5c6a38801e73d451"
+ },
+ "plate-25-holes|R|3": {
+  "outer": 2,
+  "holes": 0,
+  "points": 8,
+  "area": 168,
+  "hash": "f549390b52826d58"
+ },
+ "plate-25-holes|R|4": {
+  "outer": 2,
+  "holes": 0,
+  "points": 8,
+  "area": 195.89,
+  "hash": "5c6a38801e73d451"
+ },
+ "plate-25-holes|R|5": {
+  "outer": 2,
+  "holes": 0,
+  "points": 8,
+  "area": 334.46,
+  "hash": "75150cd7b7677eaa"
+ }
+}

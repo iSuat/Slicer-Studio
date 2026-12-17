@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenSlicer — Gizmo & Eksen Test Laboratuvarı (index2.html)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+    }
+    #canvas3d {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    #topbar {
+      position: absolute;
+      top: 12px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .panel {
+      background: rgba(30, 41, 59, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 10px 14px;
+      pointer-events: auto;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    }
+    .title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-group {
+      display: flex;
+      gap: 6px;
+    }
+    button {
+      background: #334155;
+      color: #f1f5f9;
+      border: 1px solid #475569;
+      border-radius: 5px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    button:hover { background: #475569; }
+    button.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #fff;
+    }
+    #infoBox {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      font-size: 11.5px;
+      line-height: 1.6;
+      max-width: 420px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 10.5px;
+      margin-right: 4px;
+    }
+    .badge-x { background: #dc2626; color: #fff; }
+    .badge-y { background: #16a34a; color: #fff; }
+    .badge-z { background: #2563eb; color: #fff; }
+    #compassHUD {
+      position: absolute;
+      top: 70px;
+      right: 16px;
+      width: 140px;
+      font-size: 11px;
+      text-align: center;
+    }
+    .compass-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 3px;
+      margin-top: 6px;
+    }
+    .compass-btn {
+      padding: 4px 2px;
+      font-size: 10px;
+      background: #1e293b;
+      border: 1px solid #334155;
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/TransformControls.js"></script>
+</head>
+<body>
+
+  <div id="topbar">
+    <div class="panel">
+      <div class="title">🧪 TransformControls & Gizmo Laboratuvarı</div>
+      <div class="btn-group">
+        <button id="btnTranslate" class="active">✥ Move (T)</button>
+        <button id="btnRotate">🔄 Rotate (R)</button>
+        <button id="btnScale">📐 Scale (S)</button>
+        <span style="border-right: 1px solid #475569; margin: 0 4px;"></span>
+        <button id="btnTogglePatch" class="active">🛠️ Patch Aktif</button>
+        <button id="btnResetPos">↺ Merkeze Al</button>
+      </div>
+    </div>
+
+    <div class="panel" style="font-size: 11.5px; color: #94a3b8;">
+      Kamera: Sol Tık = Çevir (Orbit) | Sağ Tık = Kaydır (Pan) | Tekerlek = Yakınlaş
+    </div>
+  </div>
+
+  <div id="compassHUD" class="panel">
+    <div style="font-weight: 700; color: #e2e8f0; margin-bottom: 4px;">Bilişsel Yön Pusulası</div>
+    <div style="font-size: 10px; color: #94a3b8;">Hızlı Kamera Bakışı:</div>
+    <div class="compass-grid">
+      <div></div><button class="compass-btn" onclick="alignCam('back')">ARKA (+Y)</button><div></div>
+      <button class="compass-btn" onclick="alignCam('left')">SOL (-X)</button>
+      <button class="compass-btn" onclick="alignCam('top')">ÜST (+Z)</button>
+      <button class="compass-btn" onclick="alignCam('right')">SAĞ (+X)</button>
+      <div></div><button class="compass-btn" onclick="alignCam('front')">ÖN (-Y)</button><div></div>
+    </div>
+  </div>
+
+  <div id="infoBox" class="panel">
+    <div class="title">3B Yön & Model Referansları:</div>
+    <div><span class="badge badge-x">X</span> <strong>Sağ / Sol (Kırmızı):</strong> +X = Sağ, -X = Sol</div>
+    <div><span class="badge badge-y">Y</span> <strong>Ön / Arka (Yeşil):</strong> +Y = Arka (Derinlik), -Y = Ön (Kullanıcıya Doğru)</div>
+    <div><span class="badge badge-z">Z</span> <strong>Yukarı / Aşağı (Mavi):</strong> +Z = Yukarı, -Z = Aşağı</div>
+    <div style="margin-top: 8px; padding-top: 6px; border-top: 1px dashed #475569; color: #cbd5e1;">
+      Model: Önünde burnu, arkasında kuyruğu ve üstünde anteni olan yönlü bir gövdedir.
+    </div>
+    <div id="debugStatus" style="margin-top: 6px; font-weight: 700; color: #38bdf8;">
+      Patch Durumu: Three.js r128 eksen ters dönmesi kilitli.
+    </div>
+  </div>
+
+  <canvas id="canvas3d"></canvas>
+
+  <script>
+    // --- 1. SAHNE & KAMERA KURULUMU ---
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b1120);
+
+    const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 1, 3000);
+    camera.position.set(160, -220, 150);
+    camera.up.set(0, 0, 1);
+
+    const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('canvas3d'), antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(window.devicePixelRatio);
+
+    const orbit = new THREE.OrbitControls(camera, renderer.domElement);
+    orbit.enableDamping = true;
+    orbit.dampingFactor = 0.08;
+    orbit.target.set(0, 0, 20);
+
+    // Işıklar
+    scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.6);
+    dirLight.position.set(100, -150, 200);
+    scene.add(dirLight);
+
+    // --- 2. TABLA IZGARASI & SABİT EKSEN GÖSTERGELERİ ---
+    const grid = new THREE.GridHelper(200, 20, 0x64748b, 0x334155);
+    grid.rotation.x = Math.PI / 2;
+    scene.add(grid);
+
+    // Zemin Eksen Çizgileri (Kırmızı X=0, Yeşil Y=0)
+    const axesGeo = new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(-100, 0, 0.1), new THREE.Vector3(100, 0, 0.1),
+      new THREE.Vector3(0, -100, 0.1), new THREE.Vector3(0, 100, 0.1)
+    ]);
+    scene.add(new THREE.LineSegments(axesGeo, new THREE.LineBasicMaterial({ color: 0x94a3b8 })));
+
+    // Zemin Yön Yazıları (Metin Plakaları)
+    function makeTextSprite(txt, color, size = 18) {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 96;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 3;
+      ctx.fillRect(4, 4, 248, 88);
+      ctx.strokeRect(4, 4, 248, 88);
+      ctx.fillStyle = color;
+      ctx.font = 'bold 36px Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(txt, 128, 48);
+      const tex = new THREE.CanvasTexture(c);
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true }));
+      sp.scale.set(size * 2, size * 0.75, 1);
+      return sp;
+    }
+
+    const spFront = makeTextSprite('ÖN (-Y)', '#4ade80', 16);
+    spFront.position.set(0, -108, 0.5);
+    const spBack = makeTextSprite('ARKA (+Y)', '#22c55e', 16);
+    spBack.position.set(0, 108, 0.5);
+    const spRight = makeTextSprite('SAĞ (+X)', '#f87171', 16);
+    spRight.position.set(108, 0, 0.5);
+    const spLeft = makeTextSprite('SOL (-X)', '#ef4444', 16);
+    spLeft.position.set(-108, 0, 0.5);
+    scene.add(spFront, spBack, spRight, spLeft);
+
+    // --- 3. ÖN-ARKA-YUKARI ANLAŞILIR ASİMETRİK 3D TEST MODELİ ---
+    const modelGroup = new THREE.Group();
+
+    // Ana Gövde (Mavi Kutu)
+    const bodyMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(36, 48, 20),
+      new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.3, metalness: 0.1 })
+    );
+    bodyMesh.position.set(0, 0, 10);
+    modelGroup.add(bodyMesh);
+
+    // Ön Burun Konisi (ÖN = -Y yönüne bakan Kırmızı sivri uç)
+    const noseGeom = new THREE.ConeGeometry(10, 24, 16);
+    noseGeom.rotateX(-Math.PI / 2); // -Y yönüne çevir
+    const noseMesh = new THREE.Mesh(noseGeom, new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.3 }));
+    noseMesh.position.set(0, -36, 10);
+    modelGroup.add(noseMesh);
+
+    // Arka Kuyruk Kanadı (ARKA = +Y yönünde Yeşil dikey kanat)
+    const finMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(4, 18, 22),
+      new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.3 })
+    );
+    finMesh.position.set(0, 26, 20);
+    modelGroup.add(finMesh);
+
+    // Üst Gövde Kubbesi (YUKARI = +Z yönünde Sarı kubbe)
+    const domeMesh = new THREE.Mesh(
+      new THREE.SphereGeometry(8, 16, 16),
+      new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.2 })
+    );
+    domeMesh.position.set(0, 0, 22);
+    modelGroup.add(domeMesh);
+
+    // Model Üzerindeki Yön Yazısı Etiketi
+    const frontLabel = makeTextSprite('ÖN (BURUN)', '#ffffff', 10);
+    frontLabel.position.set(0, -18, 24);
+    modelGroup.add(frontLabel);
+
+    scene.add(modelGroup);
+
+    // --- 4. TRANSFORM CONTROLS & GIZMO FLIP İNCELEMESİ ---
+    let isPatchActive = true;
+
+    // Three.js TransformControls r128 Orijinal Gizmo Güncellemesini Yedekle
+    const origGizmoUpdate = THREE.TransformControlsGizmo.prototype.updateMatrixWorld;
+
+    // Laboratuvar Patch Metodu
+    THREE.TransformControlsGizmo.prototype.updateMatrixWorld = function(force) {
+      origGizmoUpdate.call(this, force);
+
+      if (!isPatchActive) return; // Orijinal Three.js r128 davranışı
+
+      // Traversing both this.gizmo and this.picker
+      this.traverse(child => {
+        if (child.tag === 'bwd') {
+          child.visible = false;
+        } else if (child.tag === 'fwd') {
+          child.visible = true;
+        }
+        if (child.scale && (child.scale.x < 0 || child.scale.y < 0 || child.scale.z < 0)) {
+          child.scale.x = Math.abs(child.scale.x);
+          child.scale.y = Math.abs(child.scale.y);
+          child.scale.z = Math.abs(child.scale.z);
+          child.updateMatrix();
+          child.updateMatrixWorld(true);
+        }
+      });
+    };
+
+    const transformControl = new THREE.TransformControls(camera, renderer.domElement);
+    transformControl.setSpace('world');
+    transformControl.attach(modelGroup);
+    scene.add(transformControl);
+
+    transformControl.addEventListener('dragging-changed', (ev) => {
+      orbit.enabled = !ev.value;
+    });
+
+    // --- 5. ARAYÜZ ETKİLEŞİMLERİ ---
+    const btnTranslate = document.getElementById('btnTranslate');
+    const btnRotate = document.getElementById('btnRotate');
+    const btnScale = document.getElementById('btnScale');
+    const btnTogglePatch = document.getElementById('btnTogglePatch');
+    const debugStatus = document.getElementById('debugStatus');
+
+    function setGizmoMode(mode) {
+      transformControl.setMode(mode);
+      [btnTranslate, btnRotate, btnScale].forEach(b => b.classList.remove('active'));
+      if (mode === 'translate') btnTranslate.classList.add('active');
+      if (mode === 'rotate') btnRotate.classList.add('active');
+      if (mode === 'scale') btnScale.classList.add('active');
+    }
+
+    btnTranslate.addEventListener('click', () => setGizmoMode('translate'));
+    btnRotate.addEventListener('click', () => setGizmoMode('rotate'));
+    btnScale.addEventListener('click', () => setGizmoMode('scale'));
+
+    btnTogglePatch.addEventListener('click', () => {
+      isPatchActive = !isPatchActive;
+      btnTogglePatch.classList.toggle('active', isPatchActive);
+      btnTogglePatch.innerText = isPatchActive ? '🛠️ Patch Aktif' : '⚠️ Orijinal Three.js';
+      debugStatus.innerText = isPatchActive
+        ? 'Patch Durumu: Three.js r128 eksen ters dönmesi kilitli.'
+        : 'Patch Durumu: Orijinal Three.js r128 (Oklar açıya göre geriye döner).';
+    });
+
+    document.getElementById('btnResetPos').addEventListener('click', () => {
+      modelGroup.position.set(0, 0, 0);
+      modelGroup.rotation.set(0, 0, 0);
+      modelGroup.scale.set(1, 1, 1);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 't' || e.key === 'T') setGizmoMode('translate');
+      if (e.key === 'r' || e.key === 'R') setGizmoMode('rotate');
+      if (e.key === 's' || e.key === 'S') setGizmoMode('scale');
+    });
+
+    window.alignCam = function(view) {
+      const dist = 320;
+      const target = modelGroup.position.clone();
+      if (view === 'front') camera.position.set(target.x, target.y - dist, target.z + 40);
+      else if (view === 'back') camera.position.set(target.x, target.y + dist, target.z + 40);
+      else if (view === 'left') camera.position.set(target.x - dist, target.y, target.z + 40);
+      else if (view === 'right') camera.position.set(target.x + dist, target.y, target.z + 40);
+      else if (view === 'top') camera.position.set(target.x, target.y + 0.001, target.z + dist);
+      camera.up.set(0, 0, 1);
+      orbit.target.copy(target);
+      camera.lookAt(target);
+    };
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    // --- 6. RENDER LOOP ---
+    function animate() {
+      requestAnimationFrame(animate);
+      orbit.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>

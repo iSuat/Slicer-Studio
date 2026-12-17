@@ -1,0 +1,142 @@
+{
+ "torus-400|stacked": {
+  "parts": 35,
+  "washers": 0,
+  "dowelHoles": 0,
+  "sheets": 9,
+  "hash": "b03cbe56d7555f63"
+ },
+ "torus-400|stacked+hollow": {
+  "parts": 35,
+  "washers": 0,
+  "dowelHoles": 0,
+  "sheets": 9,
+  "hash": "84dd73476fdb5d3e"
+ },
+ "torus-400|stacked+dowels": {
+  "parts": 35,
+  "washers": 0,
+  "dowelHoles": 66,
+  "sheets": 9,
+  "hash": "89cde90676244d3f"
+ },
+ "torus-400|waffle": {
+  "parts": 10,
+  "washers": 0,
+  "dowelHoles": 0,
+  "sheets": 1,
+  "hash": "5993e851dc963775"
+ },
+ "torus-400|radial": {
+  "parts": 13,
+  "washers": 0,
+  "dowelHoles": 0,
+  "sheets": 2,
+  "hash": "65e1d9de1d933652"
+ },
+ "vase-180|stacked": {
+  "parts": 60,
+  "washers": 0,
+  "dowelHoles": 0,
+  "sheets": 1,
+  "hash": "f56d6eff5c127b1a"
+ },
+ "vase-180|stacked+hollow": {
+  "parts": 60,
+  "washers": 0,
+  "dowelHoles": 0,
+  "sheets": 1,
+  "hash": "f56d6eff5c127b1a"
+ },
+ "vase-180|stacked+dowels": {
+  "parts": 60,
+  "washers": 0,
+  "dowelHoles": 0,
+  "sheets": 1,
+  "hash": "f56d6eff5c127b1a"
+ },
+ "vase-180|waffle": {
+  "parts": 10,
+  "washers": 0,
+  "dowelHoles": 0,
+  "sheets": 1,
+  "hash": "c155c21934b9ccda"
+ },
+ "vase-180|radial": {
+  "parts": 13,
+  "washers": 0,
+  "dowelHoles": 0,
+  "sheets": 1,
+  "hash": "fc25c2e0bf2ac77a"
+ },
+ "two-blocks-220|stacked": {
+  "parts": 17,
+  "washers": 0,
+  "dowelHoles": 0,
+  "sheets": 1,
+  "hash": "d9d5155be5def6e6"
+ },
+ "two-blocks-220|stacked+hollow": {
+  "parts": 17,
+  "washers": 0,
+  "dowelHoles": 0,
+  "sheets": 1,
+  "hash": "235d949b259fa73a"
+ },
+ "two-blocks-220|stacked+dowels": {
+  "parts": 17,
+  "washers": 0,
+  "dowelHoles": 32,
+  "sheets": 1,
+  "hash": "b64131603e01fb7b"
+ },
+ "two-blocks-220|waffle": {
+  "parts": 9,
+  "washers": 0,
+  "dowelHoles": 0,
+  "sheets": 1,
+  "hash": "f97f27f899c3b6e4"
+ },
+ "two-blocks-220|radial": {
+  "parts": 7,
+  "washers": 0,
+  "dowelHoles": 0,
+  "sheets": 1,
+  "hash": "59ed3bce38a11411"
+ },
+ "plate-25-holes|stacked": {
+  "parts": 4,
+  "washers": 0,
+  "dowelHoles": 0,
+  "sheets": 1,
+  "hash": "3aad4bbf381d3a5b"
+ },
+ "plate-25-holes|stacked+hollow": {
+  "parts": 4,
+  "washers": 0,
+  "dowelHoles": 0,
+  "sheets": 1,
+  "hash": "3aad4bbf381d3a5b"
+ },
+ "plate-25-holes|stacked+dowels": {
+  "parts": 4,
+  "washers": 0,
+  "dowelHoles": 0,
+  "sheets": 1,
+  "hash": "3aad4bbf381d3a5b"
+ },
+ "plate-25-holes|waffle": {
+  "parts": 10,
+  "washers": 0,
+  "dowelHoles": 0,
+  "sheets": 1,
+  "hash": "34f4919234ab08fa"
+ },
+ "plate-25-holes|radial": {
+  "parts": 13,
+  "washers": 0,
+  "dowelHoles": 0,
+  "sheets": 1,
+  "hash": "38bcc5e775f5408f"
+ }
+}
