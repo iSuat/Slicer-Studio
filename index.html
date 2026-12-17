@@ -7603,7 +7603,14 @@ function getSheetScreenMap() {
   const r = svgEl.getBoundingClientRect();
   const { sheetW, sheetH } = lastGeneratedSheetsData;
   if (!r.width || !sheetW) return null;
-  return { left: r.left, top: r.top, sx: r.width / sheetW, sy: r.height / sheetH };
+  // The sheet keeps its proportions inside the <svg> box (preserveAspectRatio "xMidYMid meet"), so the box
+  // may be wider or taller than the sheet: use one scale and centre the sheet in it
+  const scale = Math.min(r.width / sheetW, r.height / sheetH);
+  return {
+    left: r.left + (r.width - sheetW * scale) / 2,
+    top: r.top + (r.height - sheetH * scale) / 2,
+    sx: scale, sy: scale
+  };
 }
 
 // Finds what a click at screen (clientX, clientY) refers to: a point, a line segment or nothing

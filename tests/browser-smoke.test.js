@@ -301,6 +301,9 @@ test('app runs end to end in a real browser', { skip: chromium ? false : 'playwr
     });
 
     await t.test('sheet ruler measures a line and the distance between two corners', async () => {
+      // A narrow window makes the sheet box taller than the (square) sheet: the ruler must still hit the drawing
+      const oldViewport = page.viewportSize();
+      await page.setViewportSize({ width: 900, height: 1000 });
       const res = await page.evaluate(async () => {
         const opening = openSample('lamp-radial');
         await new Promise(r => setTimeout(r, 50));
@@ -329,17 +332,23 @@ test('app runs end to end in a real browser', { skip: chromium ? false : 'playwr
           const dist = document.getElementById('measureReadout').textContent;
           handleMeasureClick(vr.left + 3, vr.top + 3);
           const cleared = document.getElementById('measureReadout').textContent;
+          const svgEl = document.querySelector('#lightboxStage svg');
+          const pt = svgEl.createSVGPoint(); pt.x = best.a.x; pt.y = best.a.y;
+          const real = pt.matrixTransform(svgEl.getScreenCTM());
+          const mapError = Math.hypot(toS(best.a).x - real.x, toS(best.a).y - real.y);
           const sw = parseFloat(getComputedStyle(document.querySelector('#lightboxStage svg path[fill-rule="evenodd"]')).strokeWidth) * zoom;
-          out[zoom] = { line, dist, cleared, expect: best.L.toFixed(2), screenStroke: +sw.toFixed(2) };
+          out[zoom] = { line, dist, cleared, expect: best.L.toFixed(2), screenStroke: +sw.toFixed(2), mapError };
         }
         closeSheetLightbox();
         return out;
       });
+      if (oldViewport) await page.setViewportSize(oldViewport);
       for (const zoom of ['1', '8']) {
         const r = res[zoom];
         assert.equal(r.line, 'Line: ' + r.expect + ' mm', 'line length at zoom ' + zoom);
         assert.match(r.dist, new RegExp('^Distance: ' + r.expect.replace('.', '\\.') + ' mm'), 'corner distance at zoom ' + zoom);
         assert.equal(r.cleared, 'Click a line or a point');
+        assert.ok(r.mapError < 0.5, 'ruler lands on the drawn line at zoom ' + zoom + ' (off by ' + r.mapError + ' px)');
         assert.equal(r.screenStroke, 1.35, 'line width on screen stays the same at zoom ' + zoom);
       }
     });
