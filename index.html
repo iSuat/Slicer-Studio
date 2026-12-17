@@ -3231,10 +3231,28 @@ document.getElementById('btnResetModel').addEventListener('click', (e) => {
 });
 
 // Shared Geometry Parser for .STL, .OBJ, .3MF (Used by both standard Import and Fusion 360 Live Watch!)
+// Rejects STL files that are cut short (e.g. still being written by a CAD program) instead of loading a partial mesh.
+// Binary: the header's triangle count must fit in the file (trailing padding is allowed).
+// ASCII ('solid ...' without a matching binary size): the file must end with 'endsolid'.
+function assertStlComplete(buf) {
+  if (!buf || buf.byteLength < 15) throw new Error('STL file is empty or incomplete.');
+  const binaryFits = buf.byteLength >= 84 && 84 + new DataView(buf).getUint32(80, true) * 50 <= buf.byteLength;
+  if (buf.byteLength >= 84 && 84 + new DataView(buf).getUint32(80, true) * 50 === buf.byteLength) return;
+  const head = new TextDecoder().decode(new Uint8Array(buf, 0, Math.min(buf.byteLength, 256))).trimStart().toLowerCase();
+  if (head.startsWith('solid')) {
+    const tail = new TextDecoder().decode(new Uint8Array(buf, Math.max(0, buf.byteLength - 1024))).toLowerCase();
+    if (tail.includes('endsolid')) return;
+    if (binaryFits) return; // binary STL whose header happens to start with 'solid'
+    throw new Error('STL file is incomplete (no "endsolid" at the end).');
+  }
+  if (!binaryFits) throw new Error('STL file is incomplete or damaged (fewer triangles than its header says).');
+}
+
 async function parseFileIntoGeometry(file) {
   const ext = file.name.split('.').pop().toLowerCase();
   if (ext === 'stl') {
     const buf = await file.arrayBuffer();
+    assertStlComplete(buf);
     const geom = new THREE.STLLoader().parse(buf);
     return geom.index ? geom.toNonIndexed() : geom;
   } else if (ext === 'obj') {
@@ -3287,6 +3305,8 @@ async function parseFileIntoGeometry(file) {
 async function applyLoadedModelFile(file, isLiveReload = false) {
   const loadedGeom = await parseFileIntoGeometry(file);
   if (!loadedGeom) return;
+  const posAttr = loadedGeom.attributes && loadedGeom.attributes.position;
+  if (!posAttr || posAttr.count < 3) throw new Error('The file contains no triangles (it may be empty or still being written).');
   const sel = document.getElementById('presetSelect');
   let customOpt = sel.querySelector('option[value="custom"]');
   if (!customOpt) {
@@ -3313,12 +3333,32 @@ document.getElementById('fileInput').addEventListener('change', async (e) => {
 });
 
 // =========================================================
-// FUSION 360 LIVE FILE WATCHER (File System Access API Auto-Reload)
+// LIVE FILE WATCHER (File System Access API Auto-Reload)
 // =========================================================
+// A watched file is reloaded only after its size and modification time are the same on two polls in a
+// row, so a file the CAD program is still writing is never loaded half-written. Read / parse failures
+// are counted; after LIVE_WATCH_FAIL_WARN_AFTER failures in a row the user is warned (once per streak).
 let liveWatchHandle = null;
 let liveWatchTimer = null;
 let liveWatchLastModified = 0;
+let liveWatchLastSize = -1;
+let liveWatchPending = null;      // { size, lastModified } of a change seen once, waiting to be confirmed stable
+let liveWatchFailCount = 0;
+let liveWatchWarned = false;
 let liveWatchBusy = false;
+const LIVE_WATCH_POLL_MS = 850;
+const LIVE_WATCH_FAIL_WARN_AFTER = 5;
+
+function setLiveWatchStatus(text, isWarning = false) {
+  const row = document.getElementById('liveWatchStatusRow');
+  const txt = document.getElementById('liveWatchStatusText');
+  if (txt) { txt.innerText = text; txt.title = text; }
+  if (row) {
+    row.style.color = isWarning ? '#f59e0b' : '#22c55e';
+    row.style.background = isWarning ? 'rgba(245,158,11,0.12)' : 'rgba(34,197,94,0.1)';
+    row.style.borderColor = isWarning ? 'rgba(245,158,11,0.4)' : 'rgba(34,197,94,0.3)';
+  }
+}
 
 function stopLiveFileWatch() {
   if (liveWatchTimer) {
@@ -3327,11 +3367,75 @@ function stopLiveFileWatch() {
   }
   liveWatchHandle = null;
   liveWatchLastModified = 0;
+  liveWatchLastSize = -1;
+  liveWatchPending = null;
+  liveWatchFailCount = 0;
+  liveWatchWarned = false;
   liveWatchBusy = false;
   const btn = document.getElementById('btnLiveWatchFile');
   const row = document.getElementById('liveWatchStatusRow');
   if (btn) btn.classList.remove('active');
   if (row) row.style.display = 'none';
+  setLiveWatchStatus('⚡ Watching: —');
+}
+
+function liveWatchRecordFailure(reason) {
+  liveWatchFailCount++;
+  if (liveWatchFailCount >= LIVE_WATCH_FAIL_WARN_AFTER && !liveWatchWarned) {
+    liveWatchWarned = true;
+    setLiveWatchStatus(`⚠️ Cannot read the watched file: ${reason}`, true);
+    showError(`Live Watch cannot read the watched file (${reason}). The last loaded model is kept. If the file was moved or renamed, click Live Watch and pick it again.`);
+  }
+}
+
+function liveWatchRecordSuccess(fileName) {
+  liveWatchFailCount = 0;
+  if (liveWatchWarned) {
+    liveWatchWarned = false;
+    setLiveWatchStatus(`⚡ Watching: ${fileName}`);
+  }
+}
+
+async function pollLiveWatchFile() {
+  if (!liveWatchHandle || liveWatchBusy) return;
+  liveWatchBusy = true;
+  try {
+    let f;
+    try {
+      f = await liveWatchHandle.getFile();
+    } catch (err) {
+      // Typical while the CAD program holds a write lock; persistent if the file was deleted or access was revoked
+      liveWatchRecordFailure((err && (err.name === 'NotFoundError' ? 'file not found' : err.message)) || 'read error');
+      return;
+    }
+    liveWatchRecordSuccess(f.name);
+
+    const unchanged = (f.lastModified === liveWatchLastModified && f.size === liveWatchLastSize);
+    if (unchanged || f.size === 0) { liveWatchPending = null; return; }
+
+    // First sighting of a change: remember it and wait one more poll to make sure writing has finished
+    if (!liveWatchPending || liveWatchPending.size !== f.size || liveWatchPending.lastModified !== f.lastModified) {
+      liveWatchPending = { size: f.size, lastModified: f.lastModified };
+      setLiveWatchStatus(`⏳ Change detected in ${f.name}, waiting for save to finish…`);
+      return;
+    }
+
+    // Stable across two polls: load it. Mark this version as handled even if it fails, so a broken
+    // file is not re-parsed every poll; the next save produces a new version and is tried again.
+    liveWatchPending = null;
+    liveWatchLastModified = f.lastModified;
+    liveWatchLastSize = f.size;
+    try {
+      await applyLoadedModelFile(f, true);
+      const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      setLiveWatchStatus(`⚡ Synced ${f.name} (${nowStr})`);
+    } catch (err) {
+      setLiveWatchStatus(`⚠️ Could not load ${f.name}; waiting for the next save`, true);
+      showError(`Live Watch could not load ${f.name}: ${String(err && err.message ? err.message : err).replace(/\.$/, "")}. The last loaded model is kept.`);
+    }
+  } finally {
+    liveWatchBusy = false;
+  }
 }
 
 async function startLiveFileWatch() {
@@ -3352,34 +3456,19 @@ async function startLiveFileWatch() {
     liveWatchHandle = handle;
     const initialFile = await handle.getFile();
     liveWatchLastModified = initialFile.lastModified;
+    liveWatchLastSize = initialFile.size;
     await applyLoadedModelFile(initialFile, false);
 
     const btn = document.getElementById('btnLiveWatchFile');
     const row = document.getElementById('liveWatchStatusRow');
-    const txt = document.getElementById('liveWatchStatusText');
     if (btn) btn.classList.add('active');
     if (row) row.style.display = 'flex';
-    if (txt) txt.innerText = `⚡ Watching: ${initialFile.name}`;
+    setLiveWatchStatus(`⚡ Watching: ${initialFile.name}`);
 
-    liveWatchTimer = setInterval(async () => {
-      if (!liveWatchHandle || liveWatchBusy) return;
-      try {
-        liveWatchBusy = true;
-        const f = await liveWatchHandle.getFile();
-        if (f && f.size > 0 && f.lastModified > liveWatchLastModified) {
-          liveWatchLastModified = f.lastModified;
-          await applyLoadedModelFile(f, true);
-          const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-          if (txt) txt.innerText = `⚡ Synced ${f.name} (${nowStr})`;
-        }
-      } catch (_) {
-        // Ignore transient write-lock while Fusion 360 is mid-save
-      } finally {
-        liveWatchBusy = false;
-      }
-    }, 850);
+    liveWatchTimer = setInterval(pollLiveWatchFile, LIVE_WATCH_POLL_MS);
   } catch (err) {
     if (err && err.name !== 'AbortError') {
+      stopLiveFileWatch();
       showError('Live Watch error: ' + err.message);
     }
   }
