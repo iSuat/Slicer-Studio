@@ -40,6 +40,7 @@ Done; see `CHANGELOG.md`.
 ### P3 — New progressive UI (see VISION §6)
 **Needs:** `runSlicer(params)` and grouped state, so the UI can be rebuilt without touching the engine.
 - [ ] **Lay Flat look**: redesign how candidate faces are shown (closer to OrcaSlicer: a smooth "shrink-wrap" hull with a few large, clean faces instead of many scattered fragments). Lessons from earlier tries: a convex hull alone dropped small real flats (relative area filter, flat rings with holes) and showed fake flats on curved surfaces; clustering the mesh's own triangles gave strips on stepped surfaces. Plan: take candidates from the hull, but keep a hull face only if enough real mesh area lies on it, with an absolute (not only relative) minimum area.
+- [ ] **Compact layout for narrow windows** (target: works down to about 1024 px wide; also needed for the Fusion palette, see P5b). Seen at 1144 px: the 3D toolbar runs into the ViewCube and its labels wrap ("Lay Flat", "Drop to Bed"); the sheet lightbox header wraps (title, Measure, Reset View). Ideas: icon-only toolbar below a width, side panels that collapse, a short lightbox title. Set a minimum supported size and show a short hint below it instead of a broken layout.
 - [ ] Left sidebar reveals steps in order: model → material/sheet → technique → technique settings → assembly → export.
 - [ ] Nothing under "Construction Technique" until a technique is chosen.
 - [ ] Fine-tuning (margins, slot offset, tool, relief, notch factor…) behind an "Advanced" toggle in each step.
@@ -64,6 +65,7 @@ Done; see `CHANGELOG.md`.
   - Does Three.js / WebGL run inside a Fusion palette on Windows and macOS?
   - Can a large mesh (~500k triangles) be sent from Python to the palette (`palette.sendInfoToHTML`), in chunks if needed? Fallback: a temporary file.
   - Does importing a DXF through the API give one sketch per layer as expected?
+  - What size does a palette open at, can the user resize or dock it, and can it fill a second monitor? (Decides how far the compact layout must go.)
   - Autodesk App Store rules: package format (`.bundle`), external links, naming ("for Autodesk Fusion").
 - [ ] **Add-in, first version**: user selects a body → Fusion tessellates it (`meshManager.createMeshCalculator()`, quality chosen from model size) → mesh sent to the app in a palette → user slices and lays out → DXF sent back → imported into Fusion, one sketch per layer.
 - [ ] **Fusion build target** of the build script: no donation button, no online language download; all language packs bundled.
