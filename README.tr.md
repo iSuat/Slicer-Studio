@@ -3,14 +3,14 @@
 [English](README.md) | **Türkçe**
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.5--beta-green.svg)](index.html)
+[![Version](https://img.shields.io/badge/version-1.6--beta-green.svg)](index.html)
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Donate-yellow.svg?logo=buy-me-a-coffee)](https://www.buymeacoffee.com/iSuat)
 
 **OpenSlicer Studio, bir 3D modeli lazer kesim veya CNC router ile kesebileceğiniz düz parçalara dönüştürür**: üst üste katmanlar, birbirine geçen kaburgalar ya da ışınsal kanatlar; plakalarınıza yerleştirilmiş ve kesim dosyası olarak dışa aktarılmış halde.
 
 **Autodesk 123D Make** veya **Slicer for Fusion 360** kullandıysanız ve artık çalıştıramıyorsanız, bu program sizin için. Tarayıcıda çalışır: kurulum yok, hesap yok. Modeliniz asla basitleştirilmez; keskin kenarlar ve küçük detaylar modellediğiniz gibi kalır.
 
-## Yenilikler
+## 1.6 beta'daki yenilikler
 - **İnternetsiz çalışır.** Uygulamanın ihtiyaç duyduğu her şey artık indirdiğiniz klasörün içinde; internet bağlantısı olmadan açılır. Her yere taşıyabileceğiniz gerçek tek dosyalık sürüm yolda.
 - **Küçük modeller detaylarını korur.** Küçük parçalardaki ince delik ve detaylar (örneğin 25 mm'lik bir parçadaki Ø1 mm delikler) dilimlemede artık kaybolmuyor.
 - **Daha hızlı dilimleme**, özellikle detaylı modellerde.
@@ -33,7 +33,7 @@ Tüm değişiklikler: [CHANGELOG.md](CHANGELOG.md) (İngilizce).
 ## Nasıl çalışır
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["📂 İçe aktar<br/>STL · OBJ · 3MF"] --> B["🧭 Hazırla<br/>taşı · döndür · ölçekle<br/>yüzeye yatır · Z-kesim"]
   B --> C["📐 Plaka ve malzeme<br/>ölçü · kalınlık · takım"]
   C --> D{"Teknik"}
@@ -146,11 +146,9 @@ Arayüz İngilizce ve Türkçe kullanılabilir (üst çubuktaki 🌐 menüsü).
 ## Destek
 OpenSlicer Studio ücretsiz ve açık kaynaklıdır. Size zaman kazandırıyorsa ve geliştirilmesine destek olmak isterseniz:
 
-<a href="https://www.buymeacoffee.com/iSuat" target="_blank" rel="noopener noreferrer">
-  <img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=iSuat&button_colour=FFDD00&font_colour=000000&font_family=Lato&outline_colour=000000&coffee_colour=ffffff" alt="Buy Me A Coffee" width="210" style="max-width:210px;" />
-</a>
+<a href="https://www.buymeacoffee.com/iSuat"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="50"></a>
 
-Bir hata buldunuz veya bir fikriniz mi var? GitHub'da bir issue açın.
+Bir hata buldunuz veya bir fikriniz mi var? [GitHub'da bir issue açın](https://github.com/iSuat/Slicer-Studio/issues).
 
 ---
 

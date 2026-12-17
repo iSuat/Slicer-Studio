@@ -72,8 +72,9 @@ test('language packs have the same keys and list lengths', () => {
 });
 
 test('the version shown in the app matches the README badges', () => {
-  const badge = /class="app-version-badge">\s*beta\s+([0-9.]+)\s*</.exec(html);
-  assert.ok(badge, 'version badge not found in index.html');
+  const badge = /const APP_VERSION = '([0-9.]+)';/.exec(script);
+  assert.ok(badge, 'APP_VERSION not found in index.html');
+  assert.doesNotMatch(markup, /beta\s+[0-9]+\.[0-9]/, 'version written in the page markup instead of APP_VERSION');
   for (const readme of ['README.md', 'README.tr.md']) {
     const txt = fs.readFileSync(path.join(ROOT, readme), 'utf8');
     const m = /badge\/version-([0-9.]+)--beta/.exec(txt);

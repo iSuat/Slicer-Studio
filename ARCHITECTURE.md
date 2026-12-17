@@ -24,7 +24,7 @@ Inside the main `<script>`, code is grouped under section headers. Search for th
 
 | Section header | Contents |
 |---|---|
-| `// 0. APP IDENTITY (name, links, browser storage keys)` | `APP_NAME`, `APP_REPO_URL`, `STORAGE_KEYS` (name-independent `app.` prefix) and the one-time move from the old `openslicer_*` keys. Page elements get the name through `data-app-name`, `data-app-title`, `data-app-alt` and `data-app-repo` (ROADMAP D9). Never write the name or repository link anywhere else; a static test checks this. |
+| `// 0. APP IDENTITY (name, links, browser storage keys)` | `APP_NAME`, `APP_REPO_URL`, `APP_VERSION`, `STORAGE_KEYS` (name-independent `app.` prefix) and the one-time move from the old `openslicer_*` keys. Page elements get the name through `data-app-name`, `data-app-title`, `data-app-alt`, `data-app-repo` and `data-app-version` (ROADMAP D9). Never write the name or repository link anywhere else; a static test checks this. |
 | `// 1. UI BOXES, THEME, TABS & PERSISTENT MANUFACTURING PRESETS` | Global UI state, `showError`, sidebar boxes, units (`toMM` / `fromMM`), sheet presets in localStorage |
 | `// 2. THREE.JS 3D SCENE, DEFAULT GRID, ORBIT & ZOOM-TO-CURSOR` | Scene, cameras, renderer, adaptive grid and camera clipping (`updateDynamicGridAndFloorDimensions`) |
 | `// ORCASLICER / BAMBU STUDIO STYLE OUTSIDE-OBJECT PROTRACTOR GIMBAL` | Rotation gimbal shared by Slice Direction and model Rotate (inside the circle 5° snap, outside 0.1°) |
@@ -133,3 +133,14 @@ Run everything with `npm test` (first time: `npm install` and `npx playwright in
 - **Golden results** (`tests/golden/*.json`) record a summary and hash of every result. A difference fails the test and lists the changed cases. After an *intended* change, re-record with `npm run test:update-golden` and commit the new files together with the change.
 - **Checking another copy:** `APP_HTML=Backup/SlicerStudio-backup-v23.html node --test tests/static.test.js tests/slice-engine.test.js` runs the Node tests against that file (useful to compare before / after).
 - `tests/lib/app-source.js` pulls functions out of `index.html` by name, so the Node tests always test the real code. If a tested function is renamed, update it there.
+- **Docs preview:** `npm run docs:preview`, then open http://127.0.0.1:8766. Every `.md` file is rendered by GitHub's own Markdown API with GitHub's styling and Mermaid diagrams, so what you see is what GitHub will show. Check changed docs here before committing. Needs internet (the text is sent to api.github.com; 60 renders per hour without `GITHUB_TOKEN`).
+
+## 8. Releases
+Version format: `MAJOR.MINOR` or `MAJOR.MINOR.PATCH`, shown as "beta" until 2.0 (new interface and project files, ROADMAP P3 / P5).
+- **Patch** (1.6.1): fixes only. **Minor** (1.7): new features. **Major** (2.0): the new interface, the project file format or a rename.
+
+Steps:
+1. Every change goes under **Unreleased** in `CHANGELOG.md` as it lands.
+2. To release: rename **Unreleased** to `## X.Y beta — YYYY-MM-DD` and add a new empty **Unreleased** above it; set `APP_VERSION` in `index.html` and the version badge in both READMEs (a static test checks they match); update the README "What's new" list.
+3. `npm test`, check the docs with `npm run docs:preview`, commit, and tag it: `git tag -a vX.Y-beta -m "X.Y beta"`.
+4. Push (with the tag) and publish a GitHub Release from the tag, using that version's CHANGELOG section as the notes.

@@ -4,6 +4,10 @@ What shipped, by release. Plans are in [ROADMAP.md](ROADMAP.md).
 
 ## Unreleased
 
+Nothing yet.
+
+## 1.6 beta — 2026-12-17
+
 ### Fixed
 - **Security:** a model whose file name contained HTML could run script code through the status bar. File names and Model Issues texts are now escaped.
 - **Small models lost their holes:** slicing tolerances now scale with model size, so details such as Ø1 mm holes in a 25 mm part are kept. Models with a diagonal of 300 mm or more give exactly the same result as before.
@@ -25,10 +29,11 @@ What shipped, by release. Plans are in [ROADMAP.md](ROADMAP.md).
 
 ### Development
 - Automated tests (`npm test`) and a GitHub Actions workflow: static checks, slice engine golden tests and a headless browser test of the whole pipeline and exports. See ARCHITECTURE.md §7.
+- `npm run docs:preview` shows every Markdown file as GitHub will render it, before committing.
 
 ### Documentation
 - New structure: README (end users), VISION, ROADMAP, ARCHITECTURE, CHANGELOG, CLAUDE.md. `instructions.md` / `instructions.tr.md` were replaced.
-- README: "How it works" map of the whole workflow.
+- README: "How it works" map of the whole workflow. Fixed the broken Buy Me a Coffee button image and linked the issue tracker.
 
 ## 1.5 beta
 

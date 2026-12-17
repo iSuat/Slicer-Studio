@@ -3,14 +3,14 @@
 **English** | [Türkçe](README.tr.md)
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.5--beta-green.svg)](index.html)
+[![Version](https://img.shields.io/badge/version-1.6--beta-green.svg)](index.html)
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Donate-yellow.svg?logo=buy-me-a-coffee)](https://www.buymeacoffee.com/iSuat)
 
 **OpenSlicer Studio turns a 3D model into flat parts you can cut on a laser cutter or CNC router**: stacked layers, interlocking ribs or radial fins, laid out on your sheets and exported as cut files.
 
 If you used **Autodesk 123D Make** or **Slicer for Fusion 360** and can no longer run it, this is for you. It runs in your browser: nothing to install, no account, and your model is never simplified, so sharp edges and small details stay exactly as you modeled them.
 
-## What's new
+## What's new in 1.6 beta
 - **Works offline.** Everything the app needs is now inside the folder you download, so it opens without an internet connection. A true single-file version you can carry anywhere is on the way.
 - **Small models keep their details.** Tiny holes and features in small parts (for example Ø1 mm holes in a 25 mm part) are no longer lost when slicing.
 - **Faster slicing**, especially on detailed models.
@@ -33,7 +33,7 @@ Full list of changes: [CHANGELOG.md](CHANGELOG.md).
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
   A["📂 Import<br/>STL · OBJ · 3MF"] --> B["🧭 Prepare<br/>move · rotate · scale<br/>lay on face · Z-cut"]
   B --> C["📐 Sheet and material<br/>size · thickness · tool"]
   C --> D{"Technique"}
@@ -146,11 +146,9 @@ The interface is available in English and Turkish (🌐 menu in the top bar).
 ## Support
 OpenSlicer Studio is free and open source. If it saves you time and you would like to support its development:
 
-<a href="https://www.buymeacoffee.com/iSuat" target="_blank" rel="noopener noreferrer">
-  <img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=iSuat&button_colour=FFDD00&font_colour=000000&font_family=Lato&outline_colour=000000&coffee_colour=ffffff" alt="Buy Me A Coffee" width="210" style="max-width:210px;" />
-</a>
+<a href="https://www.buymeacoffee.com/iSuat"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="50"></a>
 
-Found a bug or have an idea? Open an issue on GitHub.
+Found a bug or have an idea? [Open an issue on GitHub](https://github.com/iSuat/Slicer-Studio/issues).
 
 ---
 

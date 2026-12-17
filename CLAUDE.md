@@ -31,6 +31,6 @@ Run the tests: `npm test` (about 15 s; `npm run test:fast` skips the browser tes
 For a browser check, serve the folder (local `<script src>` files and some browser APIs need it): `python -m http.server 8765 --bind 127.0.0.1`.
 
 ## Versions and docs
-- Do not change the version (`beta 1.5` badge, README badge) unless the user asks for a release.
+- Do not change the version (`APP_VERSION` in `index.html`, README badges) unless the user asks for a release. Release steps: [ARCHITECTURE.md §8](ARCHITECTURE.md#8-releases).
 - When a ROADMAP item is finished, remove it from ROADMAP and add it to `CHANGELOG.md` under **Unreleased**.
 - README is for end users only: no plans, no developer notes.

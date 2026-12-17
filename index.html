@@ -620,7 +620,7 @@
           <span class="brand-sub">Fabrication Slicer</span>
         </div>
       </div>
-      <span class="app-version-badge" data-app-title="{app} version">beta 1.5</span>
+      <span class="app-version-badge" data-app-version data-app-title="{app} version"></span>
       <div class="topbar-sep"></div>
       <div class="top-btn-group">
         <button type="button" class="top-icon-btn icon-only" id="btnUndo" title="Undo (Ctrl+Z)" disabled>
@@ -1328,7 +1328,7 @@
             <div class="help-modal-title">
               <img src="app-icon.png" alt="" data-app-alt="{app}" style="width:22px; height:22px; border-radius:5px; vertical-align:middle;">
               <span data-app-name></span>
-              <span class="app-version-badge">beta 1.5</span>
+              <span class="app-version-badge" data-app-version></span>
             </div>
             <button type="button" class="lightbox-close-btn" id="btnHelpModalClose" title="Close Help (ESC)">✕</button>
           </div>
@@ -1520,9 +1520,12 @@
 // =========================================================
 // The app name lives only here (ROADMAP D9: the name will change). Page elements
 // opt in with data-app-name (text), data-app-title / data-app-alt (templates where
-// {app} is replaced) and data-app-repo (link to the repository).
+// {app} is replaced), data-app-repo (link to the repository) and data-app-version.
 const APP_NAME = 'OpenSlicer Studio';
 const APP_REPO_URL = 'https://github.com/iSuat/Slicer-Studio';
+// Release version. Change it only for a release, together with the README badges and CHANGELOG.
+const APP_VERSION = '1.6';
+const APP_VERSION_LABEL = 'beta ' + APP_VERSION;
 
 // Storage keys do not contain the app name, so renaming never loses saved settings.
 const APP_STORAGE_PREFIX = 'app.';
@@ -1557,6 +1560,7 @@ function applyAppIdentity(root = document) {
   root.querySelectorAll('[data-app-title]').forEach(el => { el.title = fill(el.getAttribute('data-app-title')); });
   root.querySelectorAll('[data-app-alt]').forEach(el => { el.alt = fill(el.getAttribute('data-app-alt')); });
   root.querySelectorAll('[data-app-repo]').forEach(el => { el.href = APP_REPO_URL; });
+  root.querySelectorAll('[data-app-version]').forEach(el => { el.textContent = APP_VERSION_LABEL; });
 }
 
 migrateLegacyStorage();
