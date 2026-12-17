@@ -594,15 +594,15 @@
   </style>
 
   <!-- Three.js r128 + Controls + STL/OBJ Loaders + 3D ConvexHull (Shrink-Wrap) + ClipperLib 2D Boolean/Offset Engine + JSZip -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/TransformControls.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/math/ConvexHull.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/geometries/ConvexGeometry.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/clipper-lib@6.4.2/clipper.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="vendor/three/three.min.js"></script>
+  <script src="vendor/three/examples/js/controls/OrbitControls.js"></script>
+  <script src="vendor/three/examples/js/controls/TransformControls.js"></script>
+  <script src="vendor/three/examples/js/loaders/STLLoader.js"></script>
+  <script src="vendor/three/examples/js/loaders/OBJLoader.js"></script>
+  <script src="vendor/three/examples/js/math/ConvexHull.js"></script>
+  <script src="vendor/three/examples/js/geometries/ConvexGeometry.js"></script>
+  <script src="vendor/clipper-lib/clipper.js"></script>
+  <script src="vendor/jszip/jszip.min.js"></script>
   <!-- External Language Pack Files (Add new languages under ./locales/*.js) -->
   <script src="locales/en.js"></script>
   <script src="locales/tr.js"></script>
@@ -1405,9 +1405,7 @@
 
             <div style="display:flex; align-items:center; justify-content:space-between; padding-top:10px; margin-top:14px; border-top:1px solid var(--border-color); font-size:11px;">
               <div>License: <b>GNU GPLv3</b> • <a href="https://github.com/iSuat/Slicer-Studio" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue); text-decoration:none; font-weight:600;">GitHub Repository ↗</a></div>
-              <a href="https://www.buymeacoffee.com/iSuat" target="_blank" rel="noopener noreferrer" class="bmc-link" title="Buy me a coffee">
-                <img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=iSuat&button_colour=FFDD00&font_colour=000000&font_family=Lato&outline_colour=000000&coffee_colour=ffffff" alt="Buy me a coffee" class="bmc-btn-img" style="height:22px;" />
-              </a>
+              <a href="https://www.buymeacoffee.com/iSuat" target="_blank" rel="noopener noreferrer" class="top-icon-btn bmc-btn" title="Buy me a coffee" style="white-space:nowrap;">☕ Buy me a coffee</a>
             </div>
           </div>
         </div>
@@ -8462,9 +8460,7 @@ function renderHelpModalForLang(lang) {
 
     <div style="display:flex; align-items:center; justify-content:space-between; padding-top:10px; margin-top:14px; border-top:1px solid var(--border-color); font-size:11px;">
       <div>${h.licenseFooter || 'License: <b>GNU GPLv3</b>'} • <a href="https://github.com/iSuat/Slicer-Studio" target="_blank" rel="noopener noreferrer" style="color:var(--accent-blue); text-decoration:none; font-weight:600;">GitHub Repository ↗</a></div>
-      <a href="https://www.buymeacoffee.com/iSuat" target="_blank" rel="noopener noreferrer" class="bmc-link" title="Buy me a coffee">
-        <img src="https://img.buymeacoffee.com/button-api/?text=Buy me a coffee&emoji=&slug=iSuat&button_colour=FFDD00&font_colour=000000&font_family=Lato&outline_colour=000000&coffee_colour=ffffff" alt="Buy me a coffee" class="bmc-btn-img" style="height:22px;" />
-      </a>
+      <a href="https://www.buymeacoffee.com/iSuat" target="_blank" rel="noopener noreferrer" class="top-icon-btn bmc-btn" title="Buy me a coffee" style="white-space:nowrap;">☕ Buy me a coffee</a>
     </div>
   `;
 }
