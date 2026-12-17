@@ -1,6 +1,6 @@
-// OpenSlicer Studio — Harici Dil Dosyası: Türkçe (tr)
-window.OPENSLICER_LOCALES = window.OPENSLICER_LOCALES || {};
-window.OPENSLICER_LOCALES.tr = {
+// Harici Dil Dosyası: Türkçe (tr)
+window.APP_LOCALES = window.APP_LOCALES || {};
+window.APP_LOCALES.tr = {
   meta: {
     code: 'tr',
     name: 'Türkçe'

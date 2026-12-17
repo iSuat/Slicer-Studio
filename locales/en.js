@@ -1,6 +1,6 @@
-// OpenSlicer Studio — External Locale File: English (en)
-window.OPENSLICER_LOCALES = window.OPENSLICER_LOCALES || {};
-window.OPENSLICER_LOCALES.en = {
+// External Locale File: English (en)
+window.APP_LOCALES = window.APP_LOCALES || {};
+window.APP_LOCALES.en = {
   meta: {
     code: 'en',
     name: 'English'

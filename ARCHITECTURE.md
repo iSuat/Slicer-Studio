@@ -6,8 +6,8 @@ How OpenSlicer Studio works today. This file describes the code as it is; plans 
 | Path | Purpose |
 |---|---|
 | `index.html` | The whole application: CSS, HTML layout and one main `<script>` |
-| `locales/en.js`, `locales/tr.js` | Language packs (`window.OPENSLICER_LOCALES`), applied by `applyLanguage()` |
-| `slicer-studio.png` | App icon |
+| `locales/en.js`, `locales/tr.js` | Language packs (`window.APP_LOCALES`), applied by `applyLanguage()` |
+| `app-icon.png` | App icon |
 | `vendor/` | Pinned local copies of Three.js, ClipperLib and JSZip (no CDN at runtime) |
 | `tests/` | Automated tests (see §7), gizmo sandbox |
 | `package.json` | Test tooling only (Playwright); the app itself has no dependencies to install |
@@ -24,6 +24,7 @@ Inside the main `<script>`, code is grouped under section headers. Search for th
 
 | Section header | Contents |
 |---|---|
+| `// 0. APP IDENTITY (name, links, browser storage keys)` | `APP_NAME`, `APP_REPO_URL`, `STORAGE_KEYS` (name-independent `app.` prefix) and the one-time move from the old `openslicer_*` keys. Page elements get the name through `data-app-name`, `data-app-title`, `data-app-alt` and `data-app-repo` (ROADMAP D9). Never write the name or repository link anywhere else; a static test checks this. |
 | `// 1. UI BOXES, THEME, TABS & PERSISTENT MANUFACTURING PRESETS` | Global UI state, `showError`, sidebar boxes, units (`toMM` / `fromMM`), sheet presets in localStorage |
 | `// 2. THREE.JS 3D SCENE, DEFAULT GRID, ORBIT & ZOOM-TO-CURSOR` | Scene, cameras, renderer, adaptive grid and camera clipping (`updateDynamicGridAndFloorDimensions`) |
 | `// ORCASLICER / BAMBU STUDIO STYLE OUTSIDE-OBJECT PROTRACTOR GIMBAL` | Rotation gimbal shared by Slice Direction and model Rotate (inside the circle 5° snap, outside 0.1°) |

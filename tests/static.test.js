@@ -54,7 +54,7 @@ test('language packs have the same keys and list lengths', () => {
   vm.createContext(ctx);
   const localeFiles = fs.readdirSync(path.join(ROOT, 'locales')).filter(f => f.endsWith('.js'));
   localeFiles.forEach(f => vm.runInContext(fs.readFileSync(path.join(ROOT, 'locales', f), 'utf8'), ctx, { filename: f }));
-  const packs = ctx.window.OPENSLICER_LOCALES;
+  const packs = ctx.window.APP_LOCALES;
   assert.ok(packs && packs.en, 'English pack missing');
 
   const shape = (o, p = '') => Object.entries(o).flatMap(([k, v]) => {
@@ -79,5 +79,20 @@ test('the version shown in the app matches the README badges', () => {
     const m = /badge\/version-([0-9.]+)--beta/.exec(txt);
     assert.ok(m, `version badge not found in ${readme}`);
     assert.equal(m[1], badge[1], `${readme} version`);
+  }
+});
+
+test('the app name and repository link are written in one place only (ROADMAP D9)', () => {
+  const name = /const APP_NAME = '([^']+)';/.exec(script);
+  const repo = /const APP_REPO_URL = '([^']+)';/.exec(script);
+  assert.ok(name && repo, 'APP_NAME / APP_REPO_URL not found');
+  const sources = { 'index.html': html };
+  for (const f of fs.readdirSync(path.join(ROOT, 'locales')).filter(f => f.endsWith('.js'))) {
+    sources[`locales/${f}`] = fs.readFileSync(path.join(ROOT, 'locales', f), 'utf8');
+  }
+  for (const [file, text] of Object.entries(sources)) {
+    const expected = file === 'index.html' ? 1 : 0;
+    assert.equal(text.split(name[1]).length - 1, expected, `${file}: app name written outside APP_NAME`);
+    assert.equal(text.split(repo[1]).length - 1, expected, `${file}: repository link written outside APP_REPO_URL`);
   }
 });

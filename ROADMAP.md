@@ -133,7 +133,7 @@ Each decision: what we chose, why, and what we gave up. Change a decision only o
 - **Chose:** the project will get a new, single-word name at some point. Until then the name lives in one place in the code (an `APP_NAME` constant read by the UI), browser storage keys use a name-independent prefix (old keys migrated once), and everything tied to the name waits for the decision: the project file extension (`.slicerstudio` is a placeholder), the portable file name, the Fusion add-in store name and the package name.
 - **Why:** renaming later should be a small, safe change, and users must not lose saved settings because of it.
 - **Watch out:** renaming the GitHub repository redirects old repository links, but **not** the GitHub Pages address; the web app's URL changes. Rename before people start bookmarking the web app.
-- **To do (P2):** introduce `APP_NAME` and the neutral storage prefix.
+- **Done:** `APP_NAME`, `APP_REPO_URL` and the `app.` storage prefix (see ARCHITECTURE.md §2). When the name is chosen: change those two constants, the README texts, the repository name and `package.json`.
 
 ### Open questions
 - Should the web build also be an installable app (PWA)? (P5, optional)

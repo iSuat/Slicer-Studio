@@ -191,6 +191,42 @@ test('app runs end to end in a real browser', { skip: chromium ? false : 'playwr
       assert.equal(res.after, res.before);
     });
 
+    await t.test('app name is filled in from APP_NAME', async () => {
+      const res = await page.evaluate(() => ({
+        name: APP_NAME,
+        title: document.title,
+        brand: document.querySelector('.brand-title [data-app-name]').textContent,
+        repo: document.getElementById('btnGithubLink').href
+      }));
+      assert.ok(res.name);
+      assert.equal(res.title, res.name);
+      assert.equal(res.brand, res.name);
+      assert.match(res.repo, /^https:\/\/github\.com\//);
+    });
+
+    await t.test('settings saved under the old name-based keys are kept after the move', async () => {
+      await page.evaluate(() => {
+        localStorage.clear();
+        localStorage.setItem('openslicer_lang', 'tr');
+        localStorage.setItem('openslicer_mfg_presets', JSON.stringify([{ val: '600,400,4', label: '600x400x4mm (Custom)' }]));
+      });
+      await page.reload();
+      await page.waitForFunction(() => typeof runSlicer === 'function');
+      const res = await page.evaluate(() => ({
+        lang: localStorage.getItem('app.lang'),
+        presets: localStorage.getItem('app.mfgPresets'),
+        oldLang: localStorage.getItem('openslicer_lang'),
+        oldPresets: localStorage.getItem('openslicer_mfg_presets'),
+        currentLang
+      }));
+      await page.evaluate(() => localStorage.clear());
+      assert.equal(res.lang, 'tr');
+      assert.equal(res.currentLang, 'tr');
+      assert.match(res.presets || '', /600,400,4/);
+      assert.equal(res.oldLang, null);
+      assert.equal(res.oldPresets, null);
+    });
+
     await t.test('no errors and still no internet requests after all of the above', () => {
       assert.deepEqual(pageErrors, []);
       assert.deepEqual(consoleErrors, []);

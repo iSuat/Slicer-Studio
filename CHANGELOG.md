@@ -18,6 +18,8 @@ What shipped, by release. Plans are in [ROADMAP.md](ROADMAP.md).
 - **Works offline:** Three.js, ClipperLib and JSZip are now bundled in `vendor/` instead of being loaded from CDNs, so the app starts without internet and library versions can no longer change underneath it. The Buy Me a Coffee button in the help window no longer loads a remote image.
 - **Faster slicing:** each slice plane only checks the triangles that can cross it, and segment chaining no longer compares every segment with every other one. On a 480,000-triangle model, 30 planes went from 3.1 s to 0.1 s; a full stacked slice of a 400 mm model is about 2× faster. Results are identical.
 
+- **App name in one place:** the name and repository link are now read from `APP_NAME` / `APP_REPO_URL`, so a future rename is a one-line change. Saved settings moved to name-independent keys (`app.lang`, `app.mfgPresets`); settings saved by earlier versions are moved over automatically on first start. The app icon file is now `app-icon.png` and language packs register on `window.APP_LOCALES`.
+
 ### Removed
 - Fusion 360 add-in (`OpenSlicerBridge`) is no longer part of the project. Live Watch works with files exported from any CAD program.
 
