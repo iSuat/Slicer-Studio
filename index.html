@@ -115,6 +115,7 @@
     .top-icon-btn:disabled { opacity: 0.32; cursor: default; }
     .top-icon-btn.icon-only { width: 32px; padding: 0; justify-content: center; }
     .top-icon-btn.bmc-btn { background: #ffdd00; color: #111; border-color: #e6c700; }
+    .btn.is-unsupported { opacity: 0.45; cursor: help; }
     .top-icon-btn.bmc-btn:hover { background: #ffe633; color: #000; }
     .top-link { color: #cbd5e1; font-size: 11.5px; text-decoration: none; cursor: pointer; padding: 6px 8px; border-radius: 5px; }
     .top-link:hover { color: #fff; background: rgba(255,255,255,0.1); }
@@ -673,7 +674,7 @@
               📂 Import Model
               <input type="file" id="fileInput" accept=".stl,.obj,.3mf" style="display:none;">
             </label>
-            <button type="button" class="btn btn-sec btn-sm" id="btnLiveWatchFile" style="flex:1;" title="Watch an STL/OBJ/3MF file exported by Fusion 360 and auto-reload whenever it is saved">🔄 Live Watch</button>
+            <button type="button" class="btn btn-sec btn-sm" id="btnLiveWatchFile" style="flex:1;" title="Watch an STL/OBJ/3MF file exported from your CAD program and reload it whenever it is saved (Chrome / Edge only)">🔄 Live Watch</button>
           </div>
           <div id="liveWatchStatusRow" style="display:none; font-size:10.5px; color:#22c55e; background:rgba(34,197,94,0.1); border:1px solid rgba(34,197,94,0.3); border-radius:4px; padding:3px 6px; align-items:center; justify-content:space-between;">
             <span id="liveWatchStatusText" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">⚡ Watching: —</span>
@@ -1699,19 +1700,82 @@ document.getElementById('unitSelect').addEventListener('change', (e) => {
 
 // Manufacturing Presets & localStorage
 const mfgSelect = document.getElementById('mfgPresetSelect');
-try {
-  const savedPresets = JSON.parse(localStorage.getItem('openslicer_mfg_presets') || '[]');
-  savedPresets.forEach(p => {
-    const opt = document.createElement('option');
-    opt.value = p.val;
-    opt.textContent = p.label;
-    mfgSelect.appendChild(opt);
+const MFG_PRESETS_KEY = 'openslicer_mfg_presets';
+
+// A preset value is "width,height,thickness" in mm; all three must be positive numbers
+function parseMfgPresetValue(val) {
+  const parts = String(val == null ? '' : val).split(',').map(Number);
+  if (parts.length !== 3 || !parts.every(n => Number.isFinite(n) && n > 0)) return null;
+  return parts;
+}
+
+function makeMfgPresetEntry(parts) {
+  const [w, h, t] = parts;
+  return { val: `${w},${h},${t}`, label: `${w}x${h}x${t}mm (Custom)` };
+}
+
+// Reads saved presets, keeping only valid, unique entries. Broken data is cleaned up and reported once.
+function loadSavedMfgPresets() {
+  let raw = null;
+  try {
+    raw = localStorage.getItem(MFG_PRESETS_KEY);
+  } catch (err) {
+    console.warn('Saved sheet presets are unavailable (browser storage blocked):', err);
+    return [];
+  }
+  if (!raw) return [];
+
+  let data = null;
+  try { data = JSON.parse(raw); } catch (_) { data = null; }
+  if (!Array.isArray(data)) {
+    showError('Saved sheet presets were damaged and have been reset.');
+    saveMfgPresets([]);
+    return [];
+  }
+
+  const seen = new Set();
+  const valid = [];
+  data.forEach(p => {
+    const parts = p && typeof p === 'object' ? parseMfgPresetValue(p.val) : null;
+    if (!parts) return;
+    const entry = makeMfgPresetEntry(parts);
+    if (seen.has(entry.val)) return;
+    seen.add(entry.val);
+    valid.push(entry);
   });
-} catch (_) {}
+  if (valid.length !== data.length) {
+    const dropped = data.length - valid.length;
+    console.warn(`Removed ${dropped} invalid or duplicate saved sheet preset(s).`);
+    saveMfgPresets(valid);
+  }
+  return valid;
+}
+
+function saveMfgPresets(list) {
+  try {
+    localStorage.setItem(MFG_PRESETS_KEY, JSON.stringify(list));
+    return true;
+  } catch (err) {
+    console.warn('Could not save sheet presets:', err);
+    return false;
+  }
+}
+
+function hasMfgPresetOption(val) {
+  return [...mfgSelect.options].some(o => o.value === val);
+}
+
+loadSavedMfgPresets().forEach(p => {
+  if (hasMfgPresetOption(p.val)) return;
+  const opt = document.createElement('option');
+  opt.value = p.val;
+  opt.textContent = p.label;
+  mfgSelect.appendChild(opt);
+});
 
 mfgSelect.addEventListener('change', (e) => {
-  const parts = e.target.value.split(',').map(Number);
-  if (parts.length === 3) {
+  const parts = parseMfgPresetValue(e.target.value);
+  if (parts) {
     document.getElementById('sheetW').value = fromMM(parts[0]);
     document.getElementById('sheetH').value = fromMM(parts[1]);
     document.getElementById('matThick').value = fromMM(parts[2]);
@@ -1723,18 +1787,27 @@ document.getElementById('btnSavePreset').addEventListener('click', () => {
   const w = Math.round(toMM(document.getElementById('sheetW').value));
   const h = Math.round(toMM(document.getElementById('sheetH').value));
   const t = Number(toMM(document.getElementById('matThick').value).toFixed(2));
-  const val = `${w},${h},${t}`;
-  const label = `${w}x${h}x${t}mm (Custom)`;
+  const parts = parseMfgPresetValue(`${w},${h},${t}`);
+  if (!parts) {
+    showError('Sheet length, width and thickness must all be greater than zero to save a preset.');
+    return;
+  }
+  const { val, label } = makeMfgPresetEntry(parts);
+  if (hasMfgPresetOption(val)) {
+    // Already in the list (built-in or saved earlier): just select it instead of adding a duplicate
+    mfgSelect.value = val;
+    return;
+  }
   const opt = document.createElement('option');
   opt.value = val;
   opt.textContent = label;
   mfgSelect.appendChild(opt);
   mfgSelect.value = val;
-  try {
-    const saved = JSON.parse(localStorage.getItem('openslicer_mfg_presets') || '[]');
-    saved.push({ val, label });
-    localStorage.setItem('openslicer_mfg_presets', JSON.stringify(saved));
-  } catch (_) {}
+  const saved = loadSavedMfgPresets();
+  saved.push({ val, label });
+  if (!saveMfgPresets(saved)) {
+    showError('This browser does not allow saving presets (storage blocked or full). The preset is available until the page is closed.');
+  }
 });
 
 // =========================================================
@@ -3316,8 +3389,6 @@ async function applyLoadedModelFile(file, isLiveReload = false) {
   }
   customOpt.textContent = file.name;
   sel.value = 'custom';
-  const statFileEl = document.getElementById('statFileName');
-  if (statFileEl) statFileEl.innerText = file.name;
   setupNewModel(loadedGeom, isLiveReload);
 }
 
@@ -3440,7 +3511,7 @@ async function pollLiveWatchFile() {
 
 async function startLiveFileWatch() {
   if (typeof window.showOpenFilePicker !== 'function') {
-    showError('Live Watch requires a Chromium browser (Chrome / Edge / Brave) supporting File System Access API.');
+    showError('Live Watch is not available in this browser. Open OpenSlicer Studio in Chrome or Edge to use it.');
     return;
   }
   try {
@@ -3479,6 +3550,15 @@ document.getElementById('btnLiveWatchFile').addEventListener('click', () => {
   else startLiveFileWatch();
 });
 document.getElementById('liveWatchStopBtn').addEventListener('click', stopLiveFileWatch);
+
+// Live Watch needs the File System Access API (Chromium browsers). Say so up front instead of after a click.
+if (typeof window.showOpenFilePicker !== 'function') {
+  const lwBtn = document.getElementById('btnLiveWatchFile');
+  if (lwBtn) {
+    lwBtn.classList.add('is-unsupported');
+    lwBtn.title = 'Live Watch is not available in this browser. Open OpenSlicer Studio in Chrome or Edge to use it.';
+  }
+}
 
 function mergeBufferGeometriesSimple(geoms) {
   let totalLen = 0;
@@ -4730,7 +4810,13 @@ function truncateGeometryBelowBed(geom, zCut = 0) {
     const contour = outer.map(p => new THREE.Vector2(p.x, p.y));
     const holeV = holes.map(h => h.map(p => new THREE.Vector2(p.x, p.y)));
     let faces = [];
-    try { faces = THREE.ShapeUtils.triangulateShape(contour, holeV); } catch (_) { return; }
+    try {
+      faces = THREE.ShapeUtils.triangulateShape(contour, holeV);
+    } catch (err) {
+      // The cap only closes the cut mesh; slicing planes sit above zCut, so a missing cap piece does not change the parts
+      console.warn('Z-Cut: could not triangulate a bottom cap contour; it is left open.', err);
+      return;
+    }
     const all = contour.concat(...holeV);
     faces.forEach(f => {
       const A = all[f[0]], B = all[f[1]], C = all[f[2]];
@@ -6648,10 +6734,10 @@ function escapeHtml(str) {
 }
 
 function getSanitizedExportBaseName() {
-  // #statFileName does not exist in the DOM, so fall back to the selected model option (the imported file name)
+  // The model name is the selected option of the model select (the imported file name)
   const presetSel = document.getElementById('presetSelect');
   const selName = (presetSel && presetSel.selectedOptions && presetSel.selectedOptions[0]) ? presetSel.selectedOptions[0].textContent : '';
-  const rawName = (document.getElementById('statFileName')?.innerText || selName || 'Model').replace(/\.[^.]+$/, '');
+  const rawName = (selName || 'Model').replace(/\.[^.]+$/, '');
   const trMap = {
     'ş':'s', 'Ş':'S', 'ç':'c', 'Ç':'C', 'ğ':'g', 'Ğ':'G',
     'ü':'u', 'Ü':'U', 'ö':'o', 'Ö':'O', 'ı':'i', 'İ':'I'
@@ -8558,7 +8644,12 @@ function applyLanguage(lang) {
   const locales = window.OPENSLICER_LOCALES || {};
   const pack = locales[lang] ? locales[lang] : locales.en;
   currentLang = locales[lang] ? lang : 'en';
-  try { localStorage.setItem('openslicer_lang', currentLang); } catch (e) {}
+  try {
+    localStorage.setItem('openslicer_lang', currentLang);
+  } catch (err) {
+    // Not critical: the language works for this session, it just will not be remembered
+    console.warn('Could not remember the selected language (browser storage blocked):', err);
+  }
 
   const langSel = document.getElementById('langSelect');
   if (langSel && langSel.value !== currentLang) langSel.value = currentLang;
